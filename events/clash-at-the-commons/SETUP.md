@@ -44,14 +44,16 @@ neither arena's bar.
 | Arena 1 | `GSCRL_Clash_at_the_Commons_2026_Arena1.json` | `GSCRL_Clash_at_the_Commons_2026_Arena1_Local.json` |
 | Arena 2 | `GSCRL_Clash_at_the_Commons_2026_Arena2.json` | `GSCRL_Clash_at_the_Commons_2026_Arena2_Local.json` |
 
-Each has 8 scenes, all pinned to that arena (Welcome, Waiting, Schedule, Overview and Sponsors
-show "Arena N" in the date badge):
+Each has 9 scenes, all pinned to that arena (Welcome, Waiting, Schedule, Overview, Awards and
+Sponsors show "Arena N" in the date badge):
 
 - **Welcome, Waiting**
 - **Live Fight Bar:** `http://localhost:3000/matchbar.html?arena=arena-N`, 1920×48 at y=1032.
   It shows the bots fighting in that arena now, or the next called fight there, with the
   arena's latest result. Add this source to your camera scene.
 - **Match Info (manual):** the static 1920×300 bar at y=780. Use it if TrueFinals is down.
+- **Awards:** trophy photos, the 1st/2nd/3rd podium and today's classes (`event-info.html?view=awards`).
+  Use it for breaks and the awards ceremony.
 - **Schedule, Event Overview, Break Timer, Sponsors**
 
 Canvas: 1920×1080. In OBS, use Scene Collection > Import. Add each arena's camera and audio.

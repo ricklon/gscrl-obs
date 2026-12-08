@@ -130,6 +130,72 @@
       color: var(--gscrl-dark);
     }
 
+    /* Awards view: wider than the other panels to fit the trophy photos. */
+    body.view-awards .info-container { max-width: 1500px; }
+    .awards-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-8);
+      align-items: center;
+    }
+    .awards-photos { display: flex; gap: var(--space-4); }
+    .awards-photos figure { margin: 0; }
+    .awards-photos img {
+      display: block;
+      width: 420px;
+      height: 560px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--gscrl-light);
+      box-shadow: 0 0 0 3px var(--gscrl-primary), 0 12px 32px rgba(0,0,0,0.5);
+    }
+    .awards-photos figcaption {
+      margin-top: var(--space-2);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      color: var(--gscrl-gray);
+      text-align: center;
+    }
+    .awards-heading {
+      font-family: var(--font-display);
+      font-size: var(--text-3xl);
+      line-height: 1.1;
+      color: var(--gscrl-light);
+      margin-bottom: var(--space-4);
+    }
+    .awards-heading .highlight { color: var(--gscrl-primary); }
+    .podium { display: flex; gap: var(--space-3); margin-bottom: var(--space-6); }
+    .podium span {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-md);
+      background: var(--gscrl-light);
+      color: var(--gscrl-primary);
+      border: 3px solid var(--gscrl-darker);
+      box-shadow: 0 0 0 2px var(--gscrl-primary);
+    }
+    .awards-classes { display: flex; flex-direction: column; gap: var(--space-2); }
+    .awards-class {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      color: var(--gscrl-light);
+      letter-spacing: 0.04em;
+      padding: var(--space-2) var(--space-4);
+      background: rgba(255,255,255,0.04);
+      border-left: 4px solid var(--gscrl-primary);
+      border-radius: var(--radius-sm, 4px);
+    }
+    .awards-note {
+      margin-top: var(--space-4);
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--gscrl-gray);
+    }
+
     /* Sponsors view */
     .sponsors-grid {
       display: grid;
@@ -262,6 +328,29 @@
       </div>
     </div>
 
+    <!-- Awards panel -->
+    <div class="content-panel" id="panelAwards" style="display:none">
+      <div class="panel-label">Today&rsquo;s Awards</div>
+      <div class="awards-layout">
+        <div class="awards-photos">
+          <figure>
+            <img src="awards/awards-set.jpg" width="900" height="1200" alt="1st, 2nd and 3rd place Clash at the Commons trophy plates: robots in Santa hats with the GSCRL hex logo.">
+            <figcaption>1st &bull; 2nd &bull; 3rd</figcaption>
+          </figure>
+          <figure>
+            <img src="awards/trophy-plastic-antweight.jpg" width="900" height="1200" alt="Finished 1st place trophy on a red Plastic Antweight base.">
+            <figcaption>Each class gets its own base</figcaption>
+          </figure>
+        </div>
+        <div>
+          <div class="awards-heading">FIGHTING FOR <span class="highlight">THE HAT</span></div>
+          <div class="podium"><span>1</span><span>2</span><span>3</span></div>
+          <div class="awards-classes" id="awardsClasses"></div>
+          <div class="awards-note">Custom-made trophies for 1st, 2nd and 3rd place in every weight class.</div>
+        </div>
+      </div>
+    </div>
+
     <!-- Event partners panel -->
     <div class="content-panel" id="panelSponsors" style="display:none">
       <div class="panel-label">Proudly Sponsored By</div>
@@ -281,6 +370,7 @@
   <div class="view-selector obs-hide">
     <button class="view-btn active" data-view="overview">Overview</button>
     <button class="view-btn" data-view="schedule">Schedule</button>
+    <button class="view-btn" data-view="awards">Awards</button>
     <button class="view-btn" data-view="sponsors">Sponsors</button>
   </div>
 
@@ -296,9 +386,14 @@
     const sponsors = EventConfig.sponsors.length ? EventConfig.sponsors : ['Thank you to our volunteers and event partners'];
     sponsorGrid.replaceChildren(...sponsors.map(name => { const el = document.createElement('div'); el.className = 'sponsor-card'; el.textContent = name; return el; }));
     document.getElementById('bracketsLink').style.display = '';
+    const VIEWS = ['overview', 'schedule', 'awards', 'sponsors'];
+    document.getElementById('awardsClasses').replaceChildren(...config.classes.map(c => {
+      const el = document.createElement('div'); el.className = 'awards-class'; el.textContent = c; return el;
+    }));
     function setView(view) {
-      view = ['overview', 'schedule', 'sponsors'].includes(view) ? view : 'overview';
-      for (const name of ['overview', 'schedule', 'sponsors']) document.getElementById('panel'+name[0].toUpperCase()+name.slice(1)).style.display = name === view ? '' : 'none';
+      view = VIEWS.includes(view) ? view : 'overview';
+      document.body.classList.toggle('view-awards', view === 'awards');
+      for (const name of VIEWS) document.getElementById('panel'+name[0].toUpperCase()+name.slice(1)).style.display = name === view ? '' : 'none';
       document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
     }
     document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('click', () => setView(btn.dataset.view)));

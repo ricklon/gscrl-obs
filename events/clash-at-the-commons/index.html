@@ -479,6 +479,26 @@
         </div>
       </div>
 
+      <!-- Event Info — Awards -->
+      <div class="overlay-card">
+        <div class="card-preview">AWARDS</div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-title">Event Info &mdash; Awards</div>
+            <div class="card-dims">1920 &times; 1080</div>
+          </div>
+          <p class="card-desc">Trophy photos with the 1st/2nd/3rd podium and today&rsquo;s weight classes. Good for breaks and the awards ceremony.</p>
+          <div class="url-block">
+            <div class="url-label">OBS URL</div>
+            <div class="url-text" id="url-awards">event-info.html?view=awards&amp;hidecontrols=true</div>
+          </div>
+          <div class="card-actions">
+            <a href="event-info.html?view=awards" target="_blank" class="btn btn-primary">Preview</a>
+            <button class="btn btn-copy" onclick="copyUrlText('url-awards', this)">Copy URL</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Event Info — Partners (no day) -->
       <div class="overlay-card">
         <div class="card-preview">SPONSORS</div>
@@ -549,7 +569,7 @@
     <!-- OBS Scene Collection Download -->
     <div class="sponsors-section" style="margin-top:40px">
       <div class="section-heading">OBS SCENE COLLECTION</div>
-      <p style="color:var(--gray);margin-bottom:16px;font-size:0.9rem;">Each arena streams to its own YouTube channel, so each gets its own OBS scene collection. All 8 scenes are pinned to that arena.</p>
+      <p style="color:var(--gray);margin-bottom:16px;font-size:0.9rem;">Each arena streams to its own YouTube channel, so each gets its own OBS scene collection. All 9 scenes are pinned to that arena.</p>
       <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
         <a href="GSCRL_Clash_at_the_Commons_2026_Arena1.json" download class="btn btn-primary" style="font-size:0.9rem;padding:10px 20px;">&#8595; Arena 1 Stream</a>
         <a href="GSCRL_Clash_at_the_Commons_2026_Arena2.json" download class="btn btn-primary" style="font-size:0.9rem;padding:10px 20px;">&#8595; Arena 2 Stream</a>
@@ -559,7 +579,7 @@
       <p style="margin-top:12px;color:var(--gray)">One collection per YouTube stream. Local setup: <code>npm run dev</code> from the repository in WSL. The Live Fight Bar scene needs the TrueFinals service on port 3000.</p>
       <div style="margin-top:16px;color:var(--gray);font-size:0.82rem;line-height:1.7">
         <strong style="color:var(--light)">Scenes included:</strong>
-        Welcome &bull; Waiting &bull; Live Fight Bar (TrueFinals) &bull; Match Info (manual) &bull; Schedule &bull; Event Overview &bull; Break Timer &bull; Sponsors.
+        Welcome &bull; Waiting &bull; Live Fight Bar (TrueFinals) &bull; Match Info (manual) &bull; Schedule &bull; Event Overview &bull; Awards &bull; Break Timer &bull; Sponsors.
       </div>
     </div>
 
@@ -588,6 +608,7 @@
       document.getElementById('preview-'+key).href = url;
     }
     document.getElementById('url-timer').textContent = new URL('break-timer.html?duration=10&autostart=true&hidecontrols=true',window.location.href).href;
+    document.getElementById('url-awards').textContent = new URL('event-info.html?view=awards&hidecontrols=true',window.location.href).href;
     document.getElementById('url-sponsors').textContent = new URL('event-info.html?view=sponsors&hidecontrols=true',window.location.href).href;
     document.getElementById('card-truefinals').style.display = '';
     async function copyUrlText(id, btn) {
