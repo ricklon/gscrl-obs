@@ -47,16 +47,8 @@ const EventConfig = {
       "name": "Doors open"
     },
     {
-      "time": "TBD",
-      "name": "Safety checks & registration"
-    },
-    {
-      "time": "TBD",
-      "name": "Fights begin — two arenas"
-    },
-    {
-      "time": "TBD",
-      "name": "Awards"
+      "time": "All day",
+      "name": "Fights in both arenas"
     },
     {
       "time": "7:00 PM EST",
