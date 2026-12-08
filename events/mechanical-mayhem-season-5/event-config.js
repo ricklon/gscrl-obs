@@ -1,5 +1,5 @@
 // Generated from config/events.json by npm run sync:events. Do not edit.
-const MechanicalMayhem = {
+const EventConfig = {
   "title": "GSCRL: Mechanical Mayhem Fall — Season 5 Opener",
   "season": "2026–27",
   "venue": "Ideal Farm & Garden Center",
@@ -61,6 +61,8 @@ const MechanicalMayhem = {
     }
   ]
 };
+// Legacy name used by the Mechanical Mayhem pages.
+const MechanicalMayhem = EventConfig;
 // Day defaults to Saturday and stays pinned throughout a live scene.
 function getEventDay() { return new URLSearchParams(window.location.search).get('day') === '2' ? 2 : 1; }
 function applyEventColor() {
@@ -71,3 +73,9 @@ function applyEventColor() {
     document.documentElement.style.setProperty('--glow-color', hex);
   }
 }
+// ?arena=1 or ?arena=2 names the arena a stream covers; anything else means none.
+function getEventArena() {
+  const index = Number(new URLSearchParams(window.location.search).get('arena')) - 1;
+  return (EventConfig.arenas || [])[index] || '';
+}
+function arenaBadge(badge) { const arena = getEventArena(); return arena ? arena + ' • ' + badge : badge; }

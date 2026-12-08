@@ -10,7 +10,9 @@ function renderEvent(event) {
     display.days[division.day].tournaments[division.staticKey] = division.tournamentId;
   }
   return '// Generated from config/events.json by npm run sync:events. Do not edit.\n'
-    + 'const MechanicalMayhem = ' + JSON.stringify(display, null, 2) + ';\n'
+    + 'const EventConfig = ' + JSON.stringify(display, null, 2) + ';\n'
+    + '// Legacy name used by the Mechanical Mayhem pages.\n'
+    + 'const MechanicalMayhem = EventConfig;\n'
     + fs.readFileSync(path.join(__dirname, 'event-config-helpers.txt'), 'utf8');
 }
 function sync(check = false, catalog = require('../config/events.json')) {
