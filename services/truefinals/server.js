@@ -1,7 +1,7 @@
 require('dotenv').config({ path: require('path').join(__dirname, '.env') });
 const express = require('express');
 const path = require('path');
-const { poll, getStory, buildMatchLog } = require('./poller');
+const { poll, getStory, buildMatchLog, listLocations } = require('./poller');
 const { loadEvent } = require('./config');
 
 const PORT = process.env.PORT || 3000;
@@ -26,6 +26,13 @@ app.get('/api/story', async (req, res) => {
 
 app.get('/api/matchlog', async (req, res) => {
   res.json(buildMatchLog(TOURNAMENT_IDS));
+});
+
+app.get('/api/locations', (req, res) => {
+  res.json(listLocations(TOURNAMENT_IDS).map(location => ({
+    ...location,
+    arena: (event.arenas || []).find(a => a.locationIds.includes(location.locationID))?.key ?? null,
+  })));
 });
 
 // Check for a due 10-second polling cycle without blocking browser responses.

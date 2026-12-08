@@ -1,5 +1,5 @@
 {
-  "activeEvent": "mechanical-mayhem-season-5-opener",
+  "activeEvent": "clash-at-the-commons-2026",
   "events": {
     "mechanical-mayhem-season-5-opener": {
       "name": "GSCRL Mechanical Mayhem Season 5 Opener",
@@ -126,6 +126,122 @@
           "tournamentId": "a3478e28e29f47b5"
         }
       ]
+    },
+    "clash-at-the-commons-2026": {
+      "name": "GSCRL Clash at the Commons 2026",
+      "url": "https://www.robotcombatevents.com/events/10700",
+      "divisions": [
+        {
+          "key": "fairies",
+          "name": "Fairies",
+          "aliases": [
+            "fairyweight"
+          ],
+          "tournamentId": null,
+          "day": 1,
+          "staticKey": "fairyweight"
+        },
+        {
+          "key": "plants",
+          "name": "Plants",
+          "aliases": [],
+          "tournamentId": null,
+          "day": 1,
+          "staticKey": "plasticAntweight"
+        },
+        {
+          "key": "ants",
+          "name": "Ants",
+          "aliases": [
+            "antweight"
+          ],
+          "tournamentId": null,
+          "day": 1,
+          "staticKey": "antweight"
+        },
+        {
+          "key": "beetles",
+          "name": "Beetles",
+          "aliases": [
+            "beetleweight"
+          ],
+          "tournamentId": null,
+          "day": 1,
+          "staticKey": "beetleweight"
+        }
+      ],
+      "arenas": [
+        {
+          "key": "arena-1",
+          "name": "Arena 1",
+          "locationIds": []
+        },
+        {
+          "key": "arena-2",
+          "name": "Arena 2",
+          "locationIds": []
+        }
+      ],
+      "display": {
+        "title": "GSCRL Clash at the Commons",
+        "shortTitle": "Clash at the Commons",
+        "season": "2026\u201327",
+        "venue": "Bridgewater Commons Mall",
+        "location": "Bridgewater, NJ",
+        "address": "400 Commons Way, Bridgewater, NJ 08807",
+        "venueNote": "Lower level, near Macy's",
+        "eventUrl": "https://www.robotcombatevents.com/events/10700",
+        "timezone": "America/New_York",
+        "sponsors": [
+          "FUBAR Labs",
+          "ItGresa Robotics",
+          "Repeat Robotics",
+          "Warren UAS",
+          "Just 'Cuz Robotics",
+          "Turnabot"
+        ],
+        "arenas": [
+          "Arena 1",
+          "Arena 2"
+        ],
+        "days": {
+          "1": {
+            "date": "2026-12-12",
+            "label": "Saturday, December 12",
+            "badge": "Fight Day \u2022 Saturday, December 12, 2026",
+            "classes": [
+              "150g Fairyweight",
+              "1lb Plastic Antweight",
+              "1lb Antweight",
+              "3lb Beetleweight"
+            ],
+            "defaultWeightClass": "1lb"
+          }
+        },
+        "schedule": [
+          {
+            "time": "10:00 AM EST",
+            "name": "Doors open"
+          },
+          {
+            "time": "TBD",
+            "name": "Safety checks & registration"
+          },
+          {
+            "time": "TBD",
+            "name": "Fights begin \u2014 two arenas"
+          },
+          {
+            "time": "TBD",
+            "name": "Awards"
+          },
+          {
+            "time": "7:00 PM EST",
+            "name": "Event ends"
+          }
+        ]
+      },
+      "staticDirectory": "clash-at-the-commons"
     }
   }
 }

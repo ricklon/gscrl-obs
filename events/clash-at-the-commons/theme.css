@@ -1,0 +1,131 @@
+/*
+ * Clash at the Commons 2026 — holiday theme inspired by the event awards:
+ * black robot body, Santa-hat red, white fur trim, GSCRL hex-logo blue,
+ * and the white "grille" teeth under the robot's red hex eyes.
+ * Loaded after each page's own styles, so these tokens win.
+ */
+:root {
+  --clash-red: #E3262B;
+  --clash-red-deep: #A8151A;
+  --clash-blue: #2F55D4;
+  --clash-blue-bright: #5B7FF0;
+  --clash-black: #0B0B0C;
+  --clash-ink: #161618;
+  --clash-white: #FFFFFF;
+  --clash-fur: #F4F1EC;
+
+  --gscrl-primary: var(--clash-red);
+  --gscrl-secondary: var(--clash-blue-bright);
+  --gscrl-dark: var(--clash-ink);
+  --gscrl-darker: var(--clash-black);
+  --gscrl-gray: #A3A3AD;
+  --glow-color: var(--clash-red);
+  --color-success: var(--clash-blue-bright);
+
+  /* Page-local tokens used by the hub and break timer */
+  --primary: var(--clash-red);
+  --secondary: var(--clash-blue-bright);
+  --dark: var(--clash-ink);
+  --darker: var(--clash-black);
+  --gray: #A3A3AD;
+}
+
+/* Full-screen scenes: black body with a faint red/blue hex glow and snowfall. */
+body.festive {
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(227, 38, 43, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(47, 85, 212, 0.18) 0%, transparent 55%),
+    linear-gradient(160deg, var(--clash-black) 0%, var(--clash-ink) 100%);
+}
+body.festive::before,
+body.festive::after {
+  content: '';
+  position: fixed;
+  inset: -200px 0 0 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.55) 50%, transparent 51%),
+    radial-gradient(3px 3px at 90px 140px, rgba(255,255,255,0.35) 50%, transparent 51%),
+    radial-gradient(2px 2px at 160px 70px, rgba(255,255,255,0.45) 50%, transparent 51%),
+    radial-gradient(2px 2px at 230px 180px, rgba(255,255,255,0.3) 50%, transparent 51%);
+  background-size: 260px 220px;
+  animation: clash-snow 22s linear infinite;
+}
+body.festive::after {
+  background-size: 340px 300px;
+  opacity: 0.6;
+  animation-duration: 34s;
+}
+body.festive > * { position: relative; z-index: 1; }
+@keyframes clash-snow {
+  from { transform: translateY(0); }
+  to { transform: translateY(220px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.festive::before, body.festive::after { animation: none; }
+}
+
+/* Santa hat perched on a heading word, as on the trophies. */
+.santa-hat { position: relative; display: inline-block; }
+.santa-hat::before {
+  content: '';
+  position: absolute;
+  width: 0.95em;
+  height: 0.8em;
+  left: -0.42em;
+  top: -0.55em;
+  transform: rotate(-18deg);
+  background: url('santa-hat.svg') no-repeat center / contain;
+  pointer-events: none;
+}
+
+/* Robot grille: the five white teeth from the award face. */
+.grille {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px auto 14px;
+}
+.grille span {
+  width: 16px;
+  height: 30px;
+  border-radius: 4px;
+  background: var(--clash-fur);
+  box-shadow: 0 0 0 3px var(--clash-black), 0 0 0 4px rgba(255,255,255,0.15);
+}
+.grille.small span { width: 10px; height: 18px; border-radius: 3px; }
+
+/* Fur-trim badge: white band with red lettering, like "DECEMBER 2026" on the hat. */
+.day-badge {
+  background: var(--clash-fur) !important;
+  color: var(--clash-red) !important;
+  border: 2px solid var(--clash-black);
+  box-shadow: 0 0 0 2px var(--clash-red), 0 6px 20px rgba(0,0,0,0.4);
+  font-weight: 700;
+}
+
+/* Arena tag used on match bars. */
+.arena-tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--clash-red);
+  color: var(--clash-white);
+  border: 1px solid rgba(255,255,255,0.4);
+}
+.arena-tag.arena-2 { background: var(--clash-blue); }
+
+/* Welcome screen: the grille and sponsor row add height, so tighten spacing to fit 1080. */
+.welcome-container .logo-entrance { margin-bottom: 0.5rem; }
+.welcome-container .grille { margin: 6px auto 0; }
+.welcome-container .welcome-title { margin: 0.5rem 0; }
+.welcome-container .info-row { margin: 0.75rem 0; }
+.welcome-container .classes-section { margin: 0.5rem 0; }
+.welcome-container .schedule-strip { margin: 0.5rem 0; }
+.welcome-container .final-message { margin-top: 0.5rem; }
+.welcome-container .sponsors-row { margin-top: 0.5rem; }
+.welcome-container .social-row { margin-top: 0.5rem; }

@@ -187,4 +187,24 @@ function buildMatchLog(tournamentIds) {
   return entries;
 }
 
-module.exports = { poll, getStory, buildMatchLog };
+// Distinct TrueFinals location IDs seen in fetched games, for mapping arenas.
+// Uses cached data only; it never makes an upstream request.
+function listLocations(tournamentIds) {
+  const seen = new Map();
+  for (const id of tournamentIds) {
+    const raw = rawCache[id];
+    if (!raw) continue;
+    for (const g of raw.games) {
+      if (!g.locationID) continue;
+      const entry = seen.get(g.locationID) ?? { locationID: g.locationID, games: 0, active: 0, tournaments: [] };
+      entry.games++;
+      if (g.state === 'active' || g.state === 'called') entry.active++;
+      const title = staticCache[id]?.title ?? id;
+      if (!entry.tournaments.includes(title)) entry.tournaments.push(title);
+      seen.set(g.locationID, entry);
+    }
+  }
+  return [...seen.values()];
+}
+
+module.exports = { poll, getStory, buildMatchLog, listLocations };

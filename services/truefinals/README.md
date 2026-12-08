@@ -51,6 +51,21 @@ raw tournament IDs also work. Without a selector the overlay follows an active
 match, called match, or newest result. An unknown selector shows an empty state
 instead of another division's match.
 
+### Multiple arenas
+
+For events with more than one arena, add `arenas` to the event in the catalog:
+`[{ "key": "arena-1", "name": "Arena 1", "locationIds": [] }, ...]`. Then
+append `?arena=arena-1` to either overlay. That overlay shows games from every
+division, but only games at that arena's TrueFinals `locationIds`. `?arena=`
+takes precedence over `?tournament=`. An unknown arena, or one with no
+`locationIds`, shows an empty state, never another arena's fight.
+
+To find the IDs, assign games to locations in TrueFinals, then open
+`/api/locations`. It lists each `locationID` seen in fetched games, with game
+counts, brackets, and any arena it already maps to. It reads cached data only and
+makes no extra TrueFinals requests. Copy the IDs into the catalog and restart.
+A location ID may belong to only one arena.
+
 ## Transition to another event
 
 1. Add an entry to `../../config/events.json` with a unique event ID, name, optional

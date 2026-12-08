@@ -4,7 +4,7 @@ const vm = require('node:vm');
 const fs = require('node:fs');
 const { EventEmitter } = require('node:events');
 
-function harness() {
+function harness(gamesFor = () => []) {
   let now = 1000000;
   let status = () => 200;
   const requests = [];
@@ -18,7 +18,7 @@ function harness() {
       res.statusCode = status(options.path);
       res.headers = { 'retry-after': '30' };
       callback(res);
-      const payload = options.path.endsWith('/games') ? [] : { title: 'Test', players: [] };
+      const payload = options.path.endsWith('/games') ? gamesFor(options.path) : { title: 'Test', players: [] };
       res.emit('data', JSON.stringify(payload));
       res.emit('end');
     });
@@ -92,6 +92,23 @@ test('HTTP 429 Retry-After delays subsequent requests across all divisions', asy
   await h.api.poll(['a', 'b']);
   assert.ok(h.requests[1].time - h.requests[0].time >= 30000);
   assert.equal(h.api.getStory(['b']).tournaments.length, 1);
+});
+
+test('location listing reports cached arena locations without extra requests', async () => {
+  const game = (locationID, state) => ({ id: locationID + state, state, locationID, slots: [] });
+  const h = harness(path => path.includes('/a/')
+    ? [game('locA', 'active'), game('locA', 'done'), game(null, 'done')]
+    : [game('locB', 'called'), game('locA', 'done')]);
+  await h.api.poll(['a', 'b']);
+  const before = h.requests.length;
+  const locations = h.api.listLocations(['a', 'b']);
+  assert.equal(h.requests.length, before);
+  const byId = Object.fromEntries(locations.map(l => [l.locationID, l]));
+  assert.deepEqual(Object.keys(byId).sort(), ['locA', 'locB']);
+  assert.equal(byId.locA.games, 3);
+  assert.equal(byId.locA.active, 1);
+  assert.equal(byId.locB.active, 1);
+  assert.equal(h.api.listLocations(['unknown']).length, 0);
 });
 
 test('browser inline scripts parse', () => {

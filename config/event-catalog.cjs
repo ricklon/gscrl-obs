@@ -19,6 +19,17 @@ function loadEvent(eventId = process.env.EVENT_ID || catalog.activeEvent, source
       selectors.add(key);
     }
   }
+  const locations = new Set();
+  for (const arena of event.arenas || []) {
+    if (!/^[a-z][a-z0-9-]*$/.test(arena.key || '') || !arena.name || selectors.has(arena.key) || !Array.isArray(arena.locationIds)) {
+      throw new Error(`Invalid or duplicate arena in ${eventId}`);
+    }
+    selectors.add(arena.key);
+    for (const id of arena.locationIds) {
+      if (typeof id !== 'string' || !id || locations.has(id)) throw new Error(`Invalid or duplicate arena location in ${eventId}`);
+      locations.add(id);
+    }
+  }
   return { id: eventId, ...event };
 }
 
