@@ -2,7 +2,7 @@ require('dotenv').config({ path: require('path').join(__dirname, '.env') });
 const express = require('express');
 const path = require('path');
 const { poll, getStory, buildMatchLog, listLocations } = require('./poller');
-const { loadEvent } = require('./config');
+const { loadEvent, arenaForLocation } = require('./config');
 
 const PORT = process.env.PORT || 3000;
 const event = loadEvent();
@@ -31,13 +31,15 @@ app.get('/api/matchlog', async (req, res) => {
 app.get('/api/locations', (req, res) => {
   res.json(listLocations(TOURNAMENT_IDS).map(location => ({
     ...location,
-    arena: (event.arenas || []).find(a => a.locationIds.includes(location.locationID))?.key ?? null,
+    arena: arenaForLocation(event, location.locationID, location.name)?.key ?? null,
   })));
 });
 
 // Check for a due 10-second polling cycle without blocking browser responses.
-setInterval(() => poll(TOURNAMENT_IDS), 1000);
-poll(TOURNAMENT_IDS); // initial fetch
+// Location names are fetched only for events with arenas, to spare the request budget.
+const POLL_OPTIONS = { withLocations: Boolean(event.arenas?.length) };
+setInterval(() => poll(TOURNAMENT_IDS, POLL_OPTIONS), 1000);
+poll(TOURNAMENT_IDS, POLL_OPTIONS); // initial fetch
 
 app.listen(PORT, () => {
   console.log(`gscrl-truefinals running on http://localhost:${PORT}`);

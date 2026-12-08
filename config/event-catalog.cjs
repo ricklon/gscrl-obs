@@ -20,17 +20,38 @@ function loadEvent(eventId = process.env.EVENT_ID || catalog.activeEvent, source
     }
   }
   const locations = new Set();
+  const locationNames = new Set();
   for (const arena of event.arenas || []) {
-    if (!/^[a-z][a-z0-9-]*$/.test(arena.key || '') || !arena.name || selectors.has(arena.key) || !Array.isArray(arena.locationIds)) {
+    const ids = arena.locationIds ?? [];
+    const names = [arena.name, ...(arena.locationNames ?? [])];
+    if (!/^[a-z][a-z0-9-]*$/.test(arena.key || '') || !arena.name || selectors.has(arena.key)
+      || !Array.isArray(ids) || !Array.isArray(arena.locationNames ?? [])) {
       throw new Error(`Invalid or duplicate arena in ${eventId}`);
     }
     selectors.add(arena.key);
-    for (const id of arena.locationIds) {
+    for (const id of ids) {
       if (typeof id !== 'string' || !id || locations.has(id)) throw new Error(`Invalid or duplicate arena location in ${eventId}`);
       locations.add(id);
+    }
+    for (const name of names) {
+      const key = normalizeLocationName(name);
+      if (typeof name !== 'string' || !key || locationNames.has(key)) throw new Error(`Invalid or duplicate arena location name in ${eventId}`);
+      locationNames.add(key);
     }
   }
   return { id: eventId, ...event };
 }
 
-module.exports = { loadEvent };
+// Matches TrueFinals location names loosely: case, spacing and padding ignored.
+function normalizeLocationName(name) {
+  return String(name ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+// The arena a game location belongs to: by explicit ID, else by location name.
+function arenaForLocation(event, locationID, locationName) {
+  const name = normalizeLocationName(locationName);
+  return (event.arenas || []).find(a => (a.locationIds ?? []).includes(locationID)
+    || (name && [a.name, ...(a.locationNames ?? [])].some(n => normalizeLocationName(n) === name))) ?? null;
+}
+
+module.exports = { loadEvent, normalizeLocationName, arenaForLocation };

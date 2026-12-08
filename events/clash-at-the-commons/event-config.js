@@ -76,3 +76,9 @@ function applyEventColor() {
     document.documentElement.style.setProperty('--glow-color', hex);
   }
 }
+// ?arena=1 or ?arena=2 names the arena a stream covers; anything else means none.
+function getEventArena() {
+  const index = Number(new URLSearchParams(window.location.search).get('arena')) - 1;
+  return (EventConfig.arenas || [])[index] || '';
+}
+function arenaBadge(badge) { const arena = getEventArena(); return arena ? arena + ' • ' + badge : badge; }

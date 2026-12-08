@@ -1,14 +1,14 @@
 {
-  "name": "GSCRL Clash at the Commons 2026 (Local)",
+  "name": "GSCRL Clash at the Commons 2026 — Arena 2 (Local)",
   "sources": [
     {
       "prev_ver": 536936450,
-      "name": "Welcome",
-      "uuid": "3c0beb5d-ed0a-4160-9850-477408211b67",
+      "name": "Arena 2 — Welcome",
+      "uuid": "9f7aa5eb-7fb0-4d9d-866b-7e2f2da7312b",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
-        "url": "http://localhost:8010/events/clash-at-the-commons/welcome-screen.html",
+        "url": "http://localhost:8010/events/clash-at-the-commons/welcome-screen.html?arena=2",
         "width": 1920,
         "height": 1080,
         "reroute_audio": false,
@@ -40,7 +40,7 @@
     {
       "prev_ver": 536936450,
       "name": "Welcome",
-      "uuid": "03202e2a-ca6c-4b7e-9eb5-e956fb862d23",
+      "uuid": "ad9e85be-0aeb-4b54-9e61-a3ff78aa2bd9",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -48,8 +48,8 @@
         "id_counter": 1,
         "items": [
           {
-            "name": "Welcome",
-            "source_uuid": "3c0beb5d-ed0a-4160-9850-477408211b67",
+            "name": "Arena 2 — Welcome",
+            "source_uuid": "9f7aa5eb-7fb0-4d9d-866b-7e2f2da7312b",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -128,12 +128,12 @@
     },
     {
       "prev_ver": 536936450,
-      "name": "Waiting",
-      "uuid": "0db0de0c-44be-493e-b82b-1c87f1a8cfef",
+      "name": "Arena 2 — Waiting",
+      "uuid": "c5b751c0-2194-47ae-ad52-44b213041112",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
-        "url": "http://localhost:8010/events/clash-at-the-commons/waiting-screen.html",
+        "url": "http://localhost:8010/events/clash-at-the-commons/waiting-screen.html?arena=2",
         "width": 1920,
         "height": 1080,
         "reroute_audio": false,
@@ -165,7 +165,7 @@
     {
       "prev_ver": 536936450,
       "name": "Waiting",
-      "uuid": "d8cbd870-d58a-43ca-b0df-98ef130e6938",
+      "uuid": "93dcb25a-50c7-491b-bcfc-b44a55c1bfe5",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -173,8 +173,8 @@
         "id_counter": 1,
         "items": [
           {
-            "name": "Waiting",
-            "source_uuid": "0db0de0c-44be-493e-b82b-1c87f1a8cfef",
+            "name": "Arena 2 — Waiting",
+            "source_uuid": "c5b751c0-2194-47ae-ad52-44b213041112",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -253,14 +253,14 @@
     },
     {
       "prev_ver": 536936450,
-      "name": "Match Info — Arena 1",
-      "uuid": "3f482e54-17b9-44b3-b0c8-94977a289fcb",
+      "name": "Arena 2 — Live Fight Bar",
+      "uuid": "58266f4f-ec43-4402-877d-3df37f5bb936",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
-        "url": "http://localhost:8010/events/clash-at-the-commons/match-info.html?arena=1&hidecontrols=true",
+        "url": "http://localhost:3000/matchbar.html?arena=arena-2",
         "width": 1920,
-        "height": 300,
+        "height": 48,
         "reroute_audio": false,
         "webpage_control_level": 1
       },
@@ -289,8 +289,8 @@
     },
     {
       "prev_ver": 536936450,
-      "name": "Match Info — Arena 1",
-      "uuid": "efda6380-1e0a-4db0-8123-a11e3468850f",
+      "name": "Live Fight Bar",
+      "uuid": "38c075c4-68e4-4c93-952e-dba0eaaf0771",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -298,8 +298,8 @@
         "id_counter": 1,
         "items": [
           {
-            "name": "Match Info — Arena 1",
-            "source_uuid": "3f482e54-17b9-44b3-b0c8-94977a289fcb",
+            "name": "Arena 2 — Live Fight Bar",
+            "source_uuid": "58266f4f-ec43-4402-877d-3df37f5bb936",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -319,11 +319,11 @@
             "group_item_backup": false,
             "pos": {
               "x": 0,
-              "y": 780
+              "y": 1032
             },
             "pos_rel": {
               "x": 0,
-              "y": 0.7222222222222222
+              "y": 0.9555555555555556
             },
             "scale": {
               "x": 1,
@@ -335,11 +335,11 @@
             },
             "bounds": {
               "x": 1920,
-              "y": 300
+              "y": 48
             },
             "bounds_rel": {
-              "x": 1,
-              "y": 0.2777777777777778
+              "x": 1.0,
+              "y": 0.044444444444444446
             },
             "scale_filter": "disable",
             "blend_method": "default",
@@ -378,8 +378,8 @@
     },
     {
       "prev_ver": 536936450,
-      "name": "Match Info — Arena 2",
-      "uuid": "61d5fc1d-0534-4091-8a4a-ac5cbb01bfb0",
+      "name": "Arena 2 — Match Info (manual)",
+      "uuid": "17c0815a-4053-48ce-89ec-a1c4efc5b078",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -414,8 +414,8 @@
     },
     {
       "prev_ver": 536936450,
-      "name": "Match Info — Arena 2",
-      "uuid": "da271dd3-c533-4a72-afee-c44e25fdffb6",
+      "name": "Match Info (manual)",
+      "uuid": "93682c38-f66a-48a2-abc3-795fd94bd4e7",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -423,8 +423,8 @@
         "id_counter": 1,
         "items": [
           {
-            "name": "Match Info — Arena 2",
-            "source_uuid": "61d5fc1d-0534-4091-8a4a-ac5cbb01bfb0",
+            "name": "Arena 2 — Match Info (manual)",
+            "source_uuid": "17c0815a-4053-48ce-89ec-a1c4efc5b078",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -503,12 +503,12 @@
     },
     {
       "prev_ver": 536936450,
-      "name": "Schedule",
-      "uuid": "4723c692-e475-44d7-81d5-accd9a817db6",
+      "name": "Arena 2 — Schedule",
+      "uuid": "8a3041c8-edba-42b3-b5d3-094441344eb1",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
-        "url": "http://localhost:8010/events/clash-at-the-commons/event-info.html?view=schedule&hidecontrols=true",
+        "url": "http://localhost:8010/events/clash-at-the-commons/event-info.html?arena=2&view=schedule&hidecontrols=true",
         "width": 1920,
         "height": 1080,
         "reroute_audio": false,
@@ -540,7 +540,7 @@
     {
       "prev_ver": 536936450,
       "name": "Schedule",
-      "uuid": "b4b4df69-6137-45b1-92f3-4c0fe30d834e",
+      "uuid": "5cd1b8a1-ec10-40a0-aa02-1cc5712977b9",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -548,8 +548,8 @@
         "id_counter": 1,
         "items": [
           {
-            "name": "Schedule",
-            "source_uuid": "4723c692-e475-44d7-81d5-accd9a817db6",
+            "name": "Arena 2 — Schedule",
+            "source_uuid": "8a3041c8-edba-42b3-b5d3-094441344eb1",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -628,12 +628,12 @@
     },
     {
       "prev_ver": 536936450,
-      "name": "Event Overview",
-      "uuid": "da434d67-064d-4845-87d5-6352daad5489",
+      "name": "Arena 2 — Event Overview",
+      "uuid": "13d6a680-620e-4f37-ae1d-2511441d9ea0",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
-        "url": "http://localhost:8010/events/clash-at-the-commons/event-info.html?view=overview&hidecontrols=true",
+        "url": "http://localhost:8010/events/clash-at-the-commons/event-info.html?arena=2&view=overview&hidecontrols=true",
         "width": 1920,
         "height": 1080,
         "reroute_audio": false,
@@ -665,7 +665,7 @@
     {
       "prev_ver": 536936450,
       "name": "Event Overview",
-      "uuid": "9a6977c9-3a17-4902-a4ad-a638bbc41709",
+      "uuid": "1393e2bc-07fd-4f4b-af93-83cf9e555dc3",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -673,8 +673,8 @@
         "id_counter": 1,
         "items": [
           {
-            "name": "Event Overview",
-            "source_uuid": "da434d67-064d-4845-87d5-6352daad5489",
+            "name": "Arena 2 — Event Overview",
+            "source_uuid": "13d6a680-620e-4f37-ae1d-2511441d9ea0",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -753,8 +753,8 @@
     },
     {
       "prev_ver": 536936450,
-      "name": "Break Timer",
-      "uuid": "a082dad3-885b-420e-882e-d9a284b569e6",
+      "name": "Arena 2 — Break Timer",
+      "uuid": "af89e9be-6583-4818-ae69-a71c1a66c44a",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -792,7 +792,7 @@
     {
       "prev_ver": 536936450,
       "name": "Break Timer",
-      "uuid": "dbe51674-4d5c-4266-8974-24dedbe196cb",
+      "uuid": "05626f5d-68a8-4709-b856-3c549e5de9b8",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -800,8 +800,8 @@
         "id_counter": 1,
         "items": [
           {
-            "name": "Break Timer",
-            "source_uuid": "a082dad3-885b-420e-882e-d9a284b569e6",
+            "name": "Arena 2 — Break Timer",
+            "source_uuid": "af89e9be-6583-4818-ae69-a71c1a66c44a",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -880,12 +880,12 @@
     },
     {
       "prev_ver": 536936450,
-      "name": "Sponsors",
-      "uuid": "eb641c24-2cd9-40e2-a943-6ca635a6842c",
+      "name": "Arena 2 — Sponsors",
+      "uuid": "55cf3600-3d9b-4209-8df0-5cd8b45443f1",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
-        "url": "http://localhost:8010/events/clash-at-the-commons/event-info.html?view=sponsors&hidecontrols=true",
+        "url": "http://localhost:8010/events/clash-at-the-commons/event-info.html?arena=2&view=sponsors&hidecontrols=true",
         "width": 1920,
         "height": 1080,
         "reroute_audio": false,
@@ -917,7 +917,7 @@
     {
       "prev_ver": 536936450,
       "name": "Sponsors",
-      "uuid": "85d484d1-a242-4e6c-8df5-c7eb9b69882d",
+      "uuid": "c3b2ac52-9239-4933-8d7e-7d7bf66e20c5",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -925,8 +925,8 @@
         "id_counter": 1,
         "items": [
           {
-            "name": "Sponsors",
-            "source_uuid": "eb641c24-2cd9-40e2-a943-6ca635a6842c",
+            "name": "Arena 2 — Sponsors",
+            "source_uuid": "55cf3600-3d9b-4209-8df0-5cd8b45443f1",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -1013,10 +1013,10 @@
       "name": "Waiting"
     },
     {
-      "name": "Match Info — Arena 1"
+      "name": "Live Fight Bar"
     },
     {
-      "name": "Match Info — Arena 2"
+      "name": "Match Info (manual)"
     },
     {
       "name": "Schedule"

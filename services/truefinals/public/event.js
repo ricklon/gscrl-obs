@@ -12,15 +12,21 @@ window.selectTournament = function (tournaments) {
     || tournaments[0];
 };
 
-// Arena pinning: ?arena=arena-1 shows only games at that arena's TrueFinals
-// locations, across every division. An unknown or unmapped arena shows nothing
-// rather than another arena's fight. Returns null when no arena is requested.
+// Arena pinning: ?arena=arena-1 shows only games at that arena, across every
+// division. TrueFinals locations belong to one bracket, so a game matches by its
+// location name (the arena name or a catalog locationNames alias, ignoring case
+// and spacing) or by an explicit catalog locationIds entry. An unknown arena, or
+// a game at another location, never shows. Returns null when no arena is requested.
+// Keep the matching rule in step with arenaForLocation in config/event-catalog.cjs.
 window.selectArenaGames = function (tournaments, event) {
   const requested = new URLSearchParams(location.search).get('arena')?.toLowerCase();
   if (!requested) return null;
+  const normalize = name => String(name ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
   const arena = event?.arenas?.find(a => a.key === requested);
   const ids = new Set(arena?.locationIds ?? []);
-  const pick = list => tournaments.flatMap(t => (t[list] ?? []).filter(g => ids.has(g.locationID)));
+  const names = new Set(arena ? [arena.name, ...(arena.locationNames ?? [])].map(normalize) : []);
+  const atArena = g => ids.has(g.locationID) || (!!g.locationName && names.has(normalize(g.locationName)));
+  const pick = list => tournaments.flatMap(t => (t[list] ?? []).filter(atArena));
   return {
     nowFighting: pick('nowFighting'),
     upNext: pick('upNext'),

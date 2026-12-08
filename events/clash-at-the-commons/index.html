@@ -526,18 +526,17 @@
     <!-- OBS Scene Collection Download -->
     <div class="sponsors-section" style="margin-top:40px">
       <div class="section-heading">OBS SCENE COLLECTION</div>
-      <p style="color:var(--gray);margin-bottom:16px;font-size:0.9rem;">Download the pre-built OBS scene collection — 8 overlay scenes, including a match bar for each arena, are wired up and ready to import.</p>
+      <p style="color:var(--gray);margin-bottom:16px;font-size:0.9rem;">Each arena streams to its own YouTube channel, so each gets its own OBS scene collection. All 8 scenes are pinned to that arena.</p>
       <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
-        <a href="GSCRL_Clash_at_the_Commons_2026.json" download class="btn btn-primary" style="font-size:0.9rem;padding:10px 20px;">
-          &#8595; Download Scene Collection
-        </a>
+        <a href="GSCRL_Clash_at_the_Commons_2026_Arena1.json" download class="btn btn-primary" style="font-size:0.9rem;padding:10px 20px;">&#8595; Arena 1 Stream</a>
+        <a href="GSCRL_Clash_at_the_Commons_2026_Arena2.json" download class="btn btn-primary" style="font-size:0.9rem;padding:10px 20px;">&#8595; Arena 2 Stream</a>
         <span style="color:var(--gray);font-size:0.85rem;">In OBS: Scene Collection &rarr; Import &rarr; select the downloaded JSON</span>
       </div>
-      <p style="margin-top:12px"><a href="GSCRL_Clash_at_the_Commons_2026_Local.json" download class="btn btn-secondary">Download Local Scene Collection</a></p>
-      <p style="margin-top:12px;color:var(--gray)">Local setup: <code>npm run dev</code> from the repository in WSL. Hosted URLs require publishing this update first.</p>
+      <p style="margin-top:12px"><a href="GSCRL_Clash_at_the_Commons_2026_Arena1_Local.json" download class="btn btn-secondary">Arena 1 Local Collection</a> <a href="GSCRL_Clash_at_the_Commons_2026_Arena2_Local.json" download class="btn btn-secondary">Arena 2 Local Collection</a></p>
+      <p style="margin-top:12px;color:var(--gray)">One collection per YouTube stream. Local setup: <code>npm run dev</code> from the repository in WSL. The Live Fight Bar scene needs the TrueFinals service on port 3000.</p>
       <div style="margin-top:16px;color:var(--gray);font-size:0.82rem;line-height:1.7">
         <strong style="color:var(--light)">Scenes included:</strong>
-        Welcome &bull; Waiting &bull; Match Info &mdash; Arena 1 &bull; Match Info &mdash; Arena 2 &bull; Schedule &bull; Event Overview &bull; Break Timer &bull; Sponsors.
+        Welcome &bull; Waiting &bull; Live Fight Bar (TrueFinals) &bull; Match Info (manual) &bull; Schedule &bull; Event Overview &bull; Break Timer &bull; Sponsors.
       </div>
     </div>
 

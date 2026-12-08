@@ -5,7 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const vm = require('node:vm');
 const catalog = require('../config/events.json');
-const { loadEvent } = require('../config/event-catalog.cjs');
+const { loadEvent, arenaForLocation } = require('../config/event-catalog.cjs');
 const { parseTournament, updateCatalog } = require('../scripts/configure-truefinals.cjs');
 const { renderEvent } = require('../scripts/sync-events.cjs');
 const { build } = require('../scripts/build-static.cjs');
@@ -80,26 +80,46 @@ test('arena configuration rejects duplicate locations and selector collisions', 
   assert.doesNotThrow(() => loadEvent('x', withArenas([{key:'arena-1', name:'A1', locationIds:['l1']}, {key:'arena-2', name:'A2', locationIds:['l2']}]), {requireBrackets:false}));
   assert.throws(() => loadEvent('x', withArenas([{key:'arena-1', name:'A1', locationIds:['l1']}, {key:'arena-2', name:'A2', locationIds:['l1']}]), {requireBrackets:false}), /arena location/);
   assert.throws(() => loadEvent('x', withArenas([{key:'beetles', name:'Clash', locationIds:[]}]), {requireBrackets:false}), /arena/);
-  assert.throws(() => loadEvent('x', withArenas([{key:'arena-1', name:'A1'}]), {requireBrackets:false}), /arena/);
+  assert.throws(() => loadEvent('x', withArenas([{key:'arena-1', name:'A1'}, {key:'arena-2', name:'A2', locationNames:[' a1 ']}]), {requireBrackets:false}), /location name/);
+  assert.throws(() => loadEvent('x', withArenas([{key:'arena-1', name:'A1', locationIds:'l1'}]), {requireBrackets:false}), /arena/);
+  assert.doesNotThrow(() => loadEvent('x', withArenas([{key:'arena-1', name:'A1'}]), {requireBrackets:false}));
 });
 
-test('Clash OBS collections have one match bar per arena and only Clash URLs', () => {
+test('arenas match TrueFinals locations by name in every bracket, or by explicit ID', () => {
+  const event = loadEvent(CLASH, catalog, {requireBrackets:false});
+  assert.equal(arenaForLocation(event, 'ants-loc-1', 'Arena 1').key, 'arena-1');
+  assert.equal(arenaForLocation(event, 'beetles-loc-9', '  arena   2 ').key, 'arena-2');
+  assert.equal(arenaForLocation(event, 'x', 'Arena 3'), null);
+  assert.equal(arenaForLocation(event, 'x', null), null);
+  const pinned = { arenas: [{ key: 'arena-1', name: 'Arena 1', locationIds: ['cage-a'] }] };
+  assert.equal(arenaForLocation(pinned, 'cage-a', 'Main Cage').key, 'arena-1');
+});
+
+test('each arena stream has its own OBS collection that never shows the other arena', () => {
   const dir = path.join(__dirname, '..', 'events/clash-at-the-commons');
-  for (const [suffix, origin] of [['', 'https://ricklon.github.io'], ['_Local', 'http://localhost:8010']]) {
-    const c = JSON.parse(fs.readFileSync(path.join(dir, 'GSCRL_Clash_at_the_Commons_2026' + suffix + '.json'), 'utf8'));
-    assert.equal(c.scene_order.length, 8);
-    assert.equal(new Set(c.sources.map(s => s.uuid)).size, c.sources.length);
-    const browsers = c.sources.filter(s => s.id === 'browser_source');
-    for (const scene of c.sources.filter(s => s.id === 'scene')) {
-      for (const item of scene.settings.items) assert.ok(browsers.some(b => b.uuid === item.source_uuid));
+  for (const n of [1, 2]) {
+    for (const [suffix, origin] of [['', 'https://ricklon.github.io'], ['_Local', 'http://localhost:8010']]) {
+      const c = JSON.parse(fs.readFileSync(path.join(dir, `GSCRL_Clash_at_the_Commons_2026_Arena${n}${suffix}.json`), 'utf8'));
+      assert.equal(c.scene_order.length, 8);
+      assert.equal(new Set(c.sources.map(s => s.uuid)).size, c.sources.length);
+      const browsers = c.sources.filter(s => s.id === 'browser_source');
+      for (const scene of c.sources.filter(s => s.id === 'scene')) {
+        for (const item of scene.settings.items) assert.ok(browsers.some(b => b.uuid === item.source_uuid));
+      }
+      for (const b of browsers) {
+        const url = new URL(b.settings.url);
+        if (url.origin === 'http://localhost:3000') {
+          // Live TrueFinals bar: pinned to this arena, 1920x48 strip.
+          assert.ok(fs.existsSync(path.join(__dirname, '..', 'services/truefinals/public', url.pathname)));
+          assert.equal(url.searchParams.get('arena'), `arena-${n}`);
+          assert.deepEqual([b.settings.width, b.settings.height], [1920, 48]);
+          continue;
+        }
+        assert.equal(url.origin, origin);
+        assert.ok(url.pathname.includes('/events/clash-at-the-commons/'));
+        assert.ok(fs.existsSync(path.join(__dirname, '..', url.pathname.replace(/^\/gscrl-obs\//, '').replace(/^\//, ''))));
+        if (!url.pathname.endsWith('break-timer.html')) assert.equal(url.searchParams.get('arena'), String(n));
+      }
     }
-    for (const b of browsers) {
-      const url = new URL(b.settings.url);
-      assert.equal(url.origin, origin);
-      assert.ok(url.pathname.includes('/events/clash-at-the-commons/'));
-      assert.ok(fs.existsSync(path.join(__dirname, '..', url.pathname.replace(/^\/gscrl-obs\//, '').replace(/^\//, ''))));
-    }
-    const arenas = browsers.filter(b => b.name.startsWith('Match Info')).map(b => new URL(b.settings.url).searchParams.get('arena'));
-    assert.deepEqual(arenas, ['1', '2']);
   }
 });

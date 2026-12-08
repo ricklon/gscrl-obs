@@ -14,6 +14,9 @@ const POLL_INTERVAL_MS = 10000;
 let requestQueue = Promise.resolve();
 let nextRequestAt = 0;
 const PLAYERS_TTL_MS = 10 * 60 * 1000;
+// Location names are refetched early (at most once a minute) when a game
+// references a location the cache has not seen, e.g. one created mid-event.
+const LOCATIONS_RETRY_MS = 60 * 1000;
 
 function apiFetch(path) {
   const result = requestQueue.then(async () => {
@@ -68,7 +71,29 @@ async function getStatic(tournamentId) {
   return fresh;
 }
 
-function buildStory(games, players) {
+// TrueFinals locations (arenas) belong to one tournament, so the same arena has
+// a different location ID in each bracket. Names let overlays match them.
+const locationCache = {}; // { [id]: { names: {locationID->name}, fetchedAt, failed } }
+
+async function getLocations(tournamentId, games) {
+  const entry = locationCache[tournamentId];
+  const age = entry ? Date.now() - entry.fetchedAt : Infinity;
+  const unknown = games.some(g => g.locationID && !entry?.names[g.locationID]);
+  const fresh = entry && age < (entry.failed ? LOCATIONS_RETRY_MS : PLAYERS_TTL_MS)
+    && !(unknown && age >= LOCATIONS_RETRY_MS);
+  if (fresh) return entry.names;
+  try {
+    const list = await apiFetch(`/v1/tournaments/${tournamentId}/locations`);
+    locationCache[tournamentId] = { names: Object.fromEntries(list.map(l => [l.id, l.name])), fetchedAt: Date.now() };
+  } catch (err) {
+    // Keep known names; a location failure must not hold up the division's games.
+    console.error('[poller] locations fetch error:', err.message);
+    locationCache[tournamentId] = { names: entry?.names ?? {}, fetchedAt: Date.now(), failed: true };
+  }
+  return locationCache[tournamentId].names;
+}
+
+function buildStory(games, players, locations = {}) {
   function slotName(slot) {
     return slot?.playerID ? (players[slot.playerID] ?? 'Unknown') : 'TBD';
   }
@@ -84,6 +109,7 @@ function buildStory(games, players) {
       checkedIn1: !!game.slots[0]?.checkInTime,
       checkedIn2: !!game.slots[1]?.checkInTime,
       locationID: game.locationID,
+      locationName: locations[game.locationID] ?? null,
       resultAnnotation: game.resultAnnotation ?? null,
       winnerPlacement: game.winnerPlacement ?? null,
       loserPlacement: game.loserPlacement ?? null,
@@ -118,7 +144,7 @@ function getStory(tournamentIds) {
     current.tournaments.filter(t => t.tournamentId === id)) };
 }
 
-async function poll(tournamentIds) {
+async function poll(tournamentIds, { withLocations = false } = {}) {
   const now = Date.now();
   if (inFlight) return inFlight;
   if (now - lastFetch < POLL_INTERVAL_MS) return cache;
@@ -130,7 +156,8 @@ async function poll(tournamentIds) {
         const { title, players } = await getStatic(id);
         const games = await apiFetch(`/v1/tournaments/${id}/games`);
         rawCache[id] = { games, players };
-        const story = { tournamentId: id, tournamentTitle: title, ...buildStory(games, players) };
+        const locations = withLocations ? await getLocations(id, games) : {};
+        const story = { tournamentId: id, tournamentTitle: title, ...buildStory(games, players, locations) };
         // Publish immediately; an unrelated slow or failed division cannot hold this up.
         const stories = (cache?.tournaments ?? []).filter(t => t.tournamentId !== id);
         cache = { ok: true, tournaments: [...stories, story], fetchedAt: Date.now() };
@@ -187,24 +214,25 @@ function buildMatchLog(tournamentIds) {
   return entries;
 }
 
-// Distinct TrueFinals location IDs seen in fetched games, for mapping arenas.
-// Uses cached data only; it never makes an upstream request.
+// Locations per tournament, from cached location lists and fetched games, for
+// checking arena setup. Uses cached data only; it never makes an upstream request.
 function listLocations(tournamentIds) {
-  const seen = new Map();
+  const entries = [];
   for (const id of tournamentIds) {
-    const raw = rawCache[id];
-    if (!raw) continue;
-    for (const g of raw.games) {
+    const names = locationCache[id]?.names ?? {};
+    const games = rawCache[id]?.games ?? [];
+    const byId = new Map(Object.entries(names).map(([locationID, name]) => [locationID, { name, games: 0, active: 0 }]));
+    for (const g of games) {
       if (!g.locationID) continue;
-      const entry = seen.get(g.locationID) ?? { locationID: g.locationID, games: 0, active: 0, tournaments: [] };
+      const entry = byId.get(g.locationID) ?? { name: null, games: 0, active: 0 };
       entry.games++;
       if (g.state === 'active' || g.state === 'called') entry.active++;
-      const title = staticCache[id]?.title ?? id;
-      if (!entry.tournaments.includes(title)) entry.tournaments.push(title);
-      seen.set(g.locationID, entry);
+      byId.set(g.locationID, entry);
     }
+    const tournamentTitle = staticCache[id]?.title ?? id;
+    for (const [locationID, entry] of byId) entries.push({ tournamentId: id, tournamentTitle, locationID, ...entry });
   }
-  return [...seen.values()];
+  return entries;
 }
 
 module.exports = { poll, getStory, buildMatchLog, listLocations };

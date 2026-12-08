@@ -7,7 +7,7 @@ Venue: Bridgewater Commons Mall, 400 Commons Way, Bridgewater, NJ 08807. The are
 the lower level, one store closer to mall center, near the Macy's end.
 
 Classes: 150g Fairyweight, 1lb Plastic Antweight, 1lb Antweight, 3lb Beetleweight.
-**Two arenas**, with classes shared between them: any class can fight in either arena.
+**Two arenas, each on its own YouTube stream.** Classes are shared: any class can fight in either arena.
 
 Sponsors: FUBAR Labs, ItGresa Robotics, Repeat Robotics, Warren UAS, Just 'Cuz Robotics,
 Turnabot. Edit `display.sponsors` in `config/events.json`, then run `npm run sync:events`.
@@ -16,53 +16,77 @@ Theme: the holiday award design (black robot body, Santa-hat red, white fur trim
 GSCRL red/blue hex logo, white grille teeth). It lives in `theme.css` and
 `santa-hat.svg` in this folder, so other events are unaffected.
 
-## Local OBS setup
+## How TrueFinals handles arenas
 
-Run from the repository inside WSL:
+Arenas are TrueFinals **locations**. This comes from the TrueFinals v1 API spec.
+- **Per bracket:** each bracket has its own locations (`GET /v1/tournaments/{id}/locations`).
+  "Arena 1" in Ants and "Arena 1" in Beetles are separate locations with different IDs.
+- **Fields:** a location has `id`, `name`, `activeGameID` (the fight in the arena now),
+  `lastCompletedGameID` and `queue`.
+- **Games:** each game records its location in `locationID`. TrueFinals sets it when you
+  assign the game to a location or start it there.
 
-    npm run dev
+The overlays match arenas by **location name**, so no IDs need copying:
 
-Open http://localhost:8010/events/clash-at-the-commons/index.html on Windows.
-In OBS, use Scene Collection > Import and select `GSCRL_Clash_at_the_Commons_2026_Local.json`.
-Keep the local server running while OBS uses these scenes.
+> In **every** bracket (Fairies, Plants, Ants, Beetles), create exactly two locations
+> named **Arena 1** and **Arena 2**. Then assign or start each fight at the location
+> where it is actually fighting.
 
-The collection has 8 scenes: Welcome, Waiting, Match Info — Arena 1,
-Match Info — Arena 2, Schedule, Event Overview, Break Timer, and Sponsors.
-Canvas: 1920×1080. Match bars: 1920×300 at y=780. Timer: 400×450, centered.
-Add camera and audio sources for each arena feed.
+Matching ignores case and extra spaces. To use other names (for example "Cage A"),
+add them to that arena's `locationNames` in `config/events.json`. If names can't be
+used, pin exact IDs with `locationIds`. A fight with no location assigned appears on
+neither arena's bar.
 
-## Hosted setup
+## Two streams: one OBS scene collection per arena
 
-Once this is on `main`, the Pages workflow publishes it. Then import
-`GSCRL_Clash_at_the_Commons_2026.json`. Hosted URLs start with
-https://ricklon.github.io/gscrl-obs/events/clash-at-the-commons/.
+| Stream | Hosted collection | Local collection |
+|---|---|---|
+| Arena 1 | `GSCRL_Clash_at_the_Commons_2026_Arena1.json` | `GSCRL_Clash_at_the_Commons_2026_Arena1_Local.json` |
+| Arena 2 | `GSCRL_Clash_at_the_Commons_2026_Arena2.json` | `GSCRL_Clash_at_the_Commons_2026_Arena2_Local.json` |
 
-## Static match bars (manual)
+Each has 8 scenes, all pinned to that arena (Welcome, Waiting, Schedule, Overview and Sponsors
+show "Arena N" in the date badge):
+
+- **Welcome, Waiting**
+- **Live Fight Bar:** `http://localhost:3000/matchbar.html?arena=arena-N`, 1920×48 at y=1032.
+  It shows the bots fighting in that arena now, or the next called fight there, with the
+  arena's latest result. Add this source to your camera scene.
+- **Match Info (manual):** the static 1920×300 bar at y=780. Use it if TrueFinals is down.
+- **Schedule, Event Overview, Break Timer, Sponsors**
+
+Canvas: 1920×1080. In OBS, use Scene Collection > Import. Add each arena's camera and audio.
+
+- **One PC, two OBS instances:** both use `localhost`.
+- **Two PCs:** run the TrueFinals service on one PC only, and never run two pollers with the
+  same credentials. On the other PC, change the Live Fight Bar URL from `localhost` to that
+  PC's LAN address, for example `http://192.168.1.20:3000/matchbar.html?arena=arena-2`.
+  Allow port 3000 through its firewall.
+
+Hosted collections need this change merged to `main` so Pages publishes it. Local
+collections need `npm run dev` (port 8010) running from the repository in WSL.
+
+## TrueFinals live service
+
+1. Create the four brackets and their **Arena 1** and **Arena 2** locations, then assign them:
+   `npm run setup:truefinals -- clash-at-the-commons-2026`.
+   The catalog ships with `tournamentId: null`. The service refuses to start until
+   all four brackets are assigned. The static pages work without them.
+2. Run `npm run install:live` once. Put credentials in `services/truefinals/.env`,
+   then run `npm run start:live`. It uses the catalog's `activeEvent` (`clash-at-the-commons-2026`).
+3. Open http://localhost:3000/api/locations. Every bracket should list both locations, each
+   with an `arena` of `arena-1` or `arena-2`. A `null` arena means that location's name
+   doesn't match. Rename it in TrueFinals, or add the name to `locationNames`.
+4. Before going live, start a test fight in each arena and confirm each stream's bar shows only its own fight.
+
+**Request budget:** for events with arenas, the service also fetches each bracket's
+location list. It does this at startup and every 10 minutes, or within a minute when a game
+references a new location. These calls share the existing rate-limited queue. If the
+location fetch fails, the bars still update; that game just won't match an arena by name
+until the retry.
+
+## Static match bars (manual fallback)
 
 `match-info.html?arena=1` and `?arena=2` add an ARENA 1 (red) or ARENA 2 (blue) tag.
-Arena values other than 1 or 2 show no tag.
 Remove `hidecontrols=true` to edit players, bots, records, weight class, round, status and timer.
 Or pass them in the URL, for example:
 `match-info.html?arena=2&weightclass=3lb&redbot=Example&bluebot=Opponent&hidecontrols=true`.
-
-## TrueFinals live data, per arena
-
-1. Create the four brackets in TrueFinals, then assign them:
-   `npm run setup:truefinals -- clash-at-the-commons-2026`.
-   The catalog ships with `tournamentId: null`. The live service refuses to start until
-   all four brackets are assigned. The static pages work without them.
-2. In TrueFinals, set up two locations (one per arena) and assign games to them as you call them.
-3. Start the service with `npm run start:live`. It uses the catalog's `activeEvent`, which is
-   `clash-at-the-commons-2026`. Once a game has been called in each arena, open
-   http://localhost:3000/api/locations. It lists each TrueFinals `locationID` with its game
-   counts and brackets. It reads cached data only and makes no extra TrueFinals requests.
-4. Copy those IDs into `arenas[].locationIds` for `clash-at-the-commons-2026` in
-   `config/events.json`, then restart the live service.
-5. Live browser sources:
-   - `http://localhost:3000/matchbar.html?arena=arena-1`
-   - `http://localhost:3000/matchbar.html?arena=arena-2`
-
-   The same `?arena=` works on `overlay.html`. An arena bar shows fights from any weight class,
-   but only fights at that arena's locations. An unmapped or misspelled arena shows nothing,
-   never the other arena's fight. Without `?arena=`, the overlays behave as before
-   (`?tournament=fairies|plants|ants|beetles`, or automatic selection).

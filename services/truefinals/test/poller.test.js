@@ -4,7 +4,7 @@ const vm = require('node:vm');
 const fs = require('node:fs');
 const { EventEmitter } = require('node:events');
 
-function harness(gamesFor = () => []) {
+function harness(gamesFor = () => [], locationsFor = () => []) {
   let now = 1000000;
   let status = () => 200;
   const requests = [];
@@ -18,7 +18,8 @@ function harness(gamesFor = () => []) {
       res.statusCode = status(options.path);
       res.headers = { 'retry-after': '30' };
       callback(res);
-      const payload = options.path.endsWith('/games') ? gamesFor(options.path) : { title: 'Test', players: [] };
+      const payload = options.path.endsWith('/games') ? gamesFor(options.path)
+        : options.path.endsWith('/locations') ? locationsFor(options.path) : { title: 'Test', players: [] };
       res.emit('data', JSON.stringify(payload));
       res.emit('end');
     });
@@ -103,12 +104,46 @@ test('location listing reports cached arena locations without extra requests', a
   const before = h.requests.length;
   const locations = h.api.listLocations(['a', 'b']);
   assert.equal(h.requests.length, before);
-  const byId = Object.fromEntries(locations.map(l => [l.locationID, l]));
-  assert.deepEqual(Object.keys(byId).sort(), ['locA', 'locB']);
-  assert.equal(byId.locA.games, 3);
-  assert.equal(byId.locA.active, 1);
-  assert.equal(byId.locB.active, 1);
+  const row = (t, l) => locations.find(x => x.tournamentId === t && x.locationID === l);
+  assert.equal(locations.length, 3); // locations are per bracket
+  assert.equal(row('a', 'locA').games, 2);
+  assert.equal(row('a', 'locA').active, 1);
+  assert.equal(row('b', 'locA').games, 1);
+  assert.equal(row('b', 'locB').active, 1);
   assert.equal(h.api.listLocations(['unknown']).length, 0);
+});
+
+test('arena events fetch each bracket location list once and attach them to games', async () => {
+  let locations = [{ id: 'a1', name: 'Arena 1' }];
+  const game = (locationID, state) => ({ id: locationID + state, state, locationID, slots: [] });
+  let games = [game('a1', 'active')];
+  const h = harness(() => games, () => locations);
+  await h.api.poll(['a'], { withLocations: true });
+  assert.equal(h.requests.filter(r => r.path.endsWith('/locations')).length, 1);
+  assert.equal(h.api.getStory(['a']).tournaments[0].nowFighting[0].locationName, 'Arena 1');
+  h.advance(10000);
+  await h.api.poll(['a'], { withLocations: true });
+  assert.equal(h.requests.filter(r => r.path.endsWith('/locations')).length, 1);
+  // A location created mid-event is picked up within a minute, not ten.
+  locations = [...locations, { id: 'a2', name: 'Arena 2' }];
+  games = [game('a2', 'called')];
+  h.advance(60000);
+  await h.api.poll(['a'], { withLocations: true });
+  assert.equal(h.requests.filter(r => r.path.endsWith('/locations')).length, 2);
+  assert.equal(h.api.getStory(['a']).tournaments[0].upNext[0].locationName, 'Arena 2');
+  const listed = h.api.listLocations(['a']).map(l => l.name).sort();
+  assert.deepEqual([...listed], ['Arena 1', 'Arena 2']);
+});
+
+test('a failed location fetch still publishes games, and events without arenas skip it', async () => {
+  const h = harness(() => [{ id: 'g', state: 'active', locationID: 'a1', slots: [] }]);
+  h.setStatus(path => path.endsWith('/locations') ? 503 : 200);
+  await h.api.poll(['a'], { withLocations: true });
+  const story = h.api.getStory(['a']).tournaments[0];
+  assert.equal(story.nowFighting[0].locationName, null);
+  const plain = harness();
+  await plain.api.poll(['a']);
+  assert.equal(plain.requests.filter(r => r.path.endsWith('/locations')).length, 0);
 });
 
 test('browser inline scripts parse', () => {

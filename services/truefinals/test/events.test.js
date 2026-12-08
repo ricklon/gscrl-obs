@@ -83,6 +83,14 @@ test('arena selection spans divisions and never shows another arena', () => {
   const two = selectArena(tournaments, event, 'arena-2');
   assert.deepEqual(two.nowFighting.map(g => g.id), ['beetle']);
   assert.deepEqual(two.upNext.map(g => g.id), ['ant-next']);
+  const byName = { arenas: [{ key: 'arena-1', name: 'Arena 1', locationNames: ['Cage A'] }, { key: 'arena-2', name: 'Arena 2' }] };
+  const named = [
+    { nowFighting: [{ id: 'ant', locationID: 'x1', locationName: 'Arena 1' }], upNext: [{ id: 'ant-next', locationID: 'x2', locationName: 'arena  2' }], result: [] },
+    { nowFighting: [{ id: 'beetle', locationID: 'y1', locationName: 'cage a' }], upNext: [{ id: 'nowhere', locationID: null, locationName: null }], result: [] },
+  ];
+  assert.deepEqual(selectArena(named, byName, 'arena-1').nowFighting.map(g => g.id), ['ant', 'beetle']);
+  assert.deepEqual(selectArena(named, byName, 'arena-2').upNext.map(g => g.id), ['ant-next']);
+  assert.deepEqual(selectArena(named, byName, 'arena-2').nowFighting, []);
   for (const missing of ['arena-3', 'typo']) {
     const none = selectArena(tournaments, event, missing);
     assert.deepEqual([none.nowFighting, none.upNext, none.result], [[], [], []]);

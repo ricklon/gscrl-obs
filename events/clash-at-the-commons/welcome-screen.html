@@ -355,7 +355,7 @@
   <script src="event-config.js"></script>
   <script>
     const config = EventConfig.days[getEventDay()];
-    document.getElementById('dayBadge').textContent = config.badge;
+    document.getElementById('dayBadge').textContent = arenaBadge(config.badge);
     document.getElementById('venueEl').textContent = EventConfig.venue;
     document.getElementById('locationEl').textContent = EventConfig.location;
     document.getElementById('competitorsEl').textContent = EventConfig.arenas.length + ' Arenas Live';

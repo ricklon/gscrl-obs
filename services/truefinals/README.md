@@ -53,18 +53,22 @@ instead of another division's match.
 
 ### Multiple arenas
 
-For events with more than one arena, add `arenas` to the event in the catalog:
+TrueFinals models arenas as **locations**, and each bracket has its own
+(`GET /v1/tournaments/{id}/locations`). So the same arena has a different location ID
+in every bracket. For events with arenas, add them to the event in the catalog:
 `[{ "key": "arena-1", "name": "Arena 1", "locationIds": [] }, ...]`. Then
 append `?arena=arena-1` to either overlay. That overlay shows games from every
-division, but only games at that arena's TrueFinals `locationIds`. `?arena=`
-takes precedence over `?tournament=`. An unknown arena, or one with no
-`locationIds`, shows an empty state, never another arena's fight.
+division whose location **name** matches the arena name, ignoring case and
+spacing. Optional `locationNames` aliases and exact `locationIds` also match.
+`?arena=` takes precedence over `?tournament=`. An unknown arena, or a game at
+another location or with none, never shows.
 
-To find the IDs, assign games to locations in TrueFinals, then open
-`/api/locations`. It lists each `locationID` seen in fetched games, with game
-counts, brackets, and any arena it already maps to. It reads cached data only and
-makes no extra TrueFinals requests. Copy the IDs into the catalog and restart.
-A location ID may belong to only one arena.
+For events with arenas, the poller also fetches each bracket's location list. It does
+this at startup and every 10 minutes, or within a minute when a game references an
+unseen location. These calls go through the shared rate-limited queue. A failed location fetch
+never blocks game updates. `/api/locations` lists each bracket's locations, their
+game counts and the arena each maps to (`null` means unmatched), from cached data
+only. A location name or ID may belong to only one arena.
 
 ## Transition to another event
 

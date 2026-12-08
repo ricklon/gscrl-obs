@@ -287,7 +287,7 @@
   <script src="event-config.js"></script>
   <script>
     const config = EventConfig.days[getEventDay()];
-    document.getElementById('dayBadge').textContent = config.badge;
+    document.getElementById('dayBadge').textContent = arenaBadge(config.badge);
     document.getElementById('scheduleLabel').textContent = config.label + ' — Bridgewater Commons';
     const stats = [{value: String(EventConfig.arenas.length), label: 'Arenas'}, {value: String(config.classes.length), label: 'Weight Classes'}, {value: '10 AM', label: 'Doors Open'}];
     document.getElementById('overviewGrid').innerHTML = stats.map(s => '<div class="overview-stat"><div class="stat-value">'+s.value+'</div><div class="stat-label">'+s.label+'</div></div>').join('');
