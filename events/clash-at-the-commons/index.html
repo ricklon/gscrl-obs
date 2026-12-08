@@ -270,6 +270,11 @@
     }
 
     /* Sponsors */
+    .awards-intro { color: var(--gray); font-size: 0.9rem; margin-bottom: 16px; max-width: 70ch; }
+    .awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 760px; }
+    .award-photo { margin: 0; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden; }
+    .award-photo img { display: block; width: 100%; height: auto; }
+    .award-photo figcaption { padding: 10px 14px; font-size: 0.85rem; color: var(--light); border-top: 2px solid var(--primary); }
     .sponsors-section { margin-top: 40px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.08); }
 
     .section-heading {
@@ -521,6 +526,24 @@
       <p>Match Info uses manual settings or URL parameters (<code>?arena=1</code> or <code>?arena=2</code>). Live overlays come from the local TrueFinals service; each arena bar shows only fights TrueFinals assigns to that arena&rsquo;s locations (see Setup Notes).</p>
       <p style="margin-top:8px"><a href="http://localhost:3000/matchbar.html?arena=arena-1" class="btn btn-secondary">Live Bar &mdash; Arena 1</a> <a href="http://localhost:3000/matchbar.html?arena=arena-2" class="btn btn-secondary">Live Bar &mdash; Arena 2</a> <a href="http://localhost:3000/overlay.html" class="btn btn-secondary">Live Match Story</a> <a href="http://localhost:3000/matchlog.html" class="btn btn-secondary">Match Log</a> <a href="http://localhost:3000/api/locations" class="btn btn-secondary">Arena Locations</a></p>
       <p style="margin-top:8px"><a href="SETUP.md" class="btn btn-secondary">Event Setup Notes</a> <a href="event-info.html?view=overview&amp;hidecontrols=true" class="btn btn-secondary">Event Overview</a></p>
+    </div>
+
+    <!-- Awards -->
+    <div class="sponsors-section awards-section">
+      <div class="section-heading">THE AWARDS</div>
+      <p class="awards-intro">1st, 2nd and 3rd place trophies for every class: a robot in a Santa hat, with the weight class on the base. The overlay theme is drawn from them.</p>
+      <div class="awards-grid">
+        <figure class="award-photo">
+          <a href="awards/awards-set.jpg" target="_blank"><img src="awards/awards-set.jpg" width="900" height="1200" loading="lazy"
+            alt="Six Clash at the Commons trophy plates, two each of 1st, 2nd and 3rd place: black robot faces with red hex eyes and white grille teeth, a red Santa hat reading December 2026, and the GSCRL hex logo."></a>
+          <figcaption>1st, 2nd &amp; 3rd place plates</figcaption>
+        </figure>
+        <figure class="award-photo">
+          <a href="awards/trophy-plastic-antweight.jpg" target="_blank"><img src="awards/trophy-plastic-antweight.jpg" width="900" height="1200" loading="lazy"
+            alt="Finished 1st place trophy on a red base labeled Plastic Antweight, reading GSCRL Clash at the Commons, December 2026."></a>
+          <figcaption>1st place &mdash; Plastic Antweight</figcaption>
+        </figure>
+      </div>
     </div>
 
     <!-- OBS Scene Collection Download -->
