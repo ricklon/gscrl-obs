@@ -307,7 +307,6 @@
           { value: '2026', label: 'Season Championship' },
           { value: 'NJ', label: 'State Champs' },
         ]
-      },
     };
 
     let currentView = 'overview';
@@ -339,6 +338,7 @@
     }
 
     function setView(view) {
+      view = ['overview', 'schedule', 'sponsors'].includes(view) ? view : 'overview';
       currentView = view;
       document.getElementById('panelOverview').style.display = view === 'overview' ? '' : 'none';
       document.getElementById('panelSchedule').style.display = view === 'schedule' ? '' : 'none';
@@ -359,9 +359,7 @@
       initializeEvent();
       setView(view);
 
-      if (day === 2) {
-        document.getElementById('bracketsLink').style.display = '';
-      }
+      document.getElementById('bracketsLink').style.display = '';
 
       if (p.has('color')) {
         const hex = '#' + p.get('color').replace('#', '');
