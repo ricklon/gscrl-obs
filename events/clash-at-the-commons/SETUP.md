@@ -95,6 +95,30 @@ collections need `npm run dev` (port 8010) running from the repository in WSL.
    doesn't match. Rename it in TrueFinals, or add the name to `locationNames`.
 4. Before going live, start a test fight in each arena and confirm each stream's bar shows only its own fight.
 
+### Show-day notes (December 12, 2026)
+
+Learned while preparing Arena 1 and Arena 2. The arenas, the YouTube streams, TrueFinals and the
+graphics all use the names **Arena 1** and **Arena 2**.
+
+- **Location names must match exactly.** In a rehearsal, locations renamed "Black" and "Blue" matched
+  neither bar: their fights showed nowhere. Keep "Arena 1" and "Arena 2", or add any other name to
+  that arena's `locationNames` before using it.
+- **Renamed locations take up to 10 minutes to appear.** The service caches location names
+  (see the request budget below). To pick up a rename at once, restart the live service on
+  **each** station; each station has its own cache.
+- **A fight appears on the bar only once it is called or started** at that arena. One that is only
+  queued there stays off the bar until then.
+- **Keep one active fight per arena.** If two fights are active at the same arena, the bar shows
+  only one. Finish or un-start a fight before starting the next one there.
+- **Rehearse with a throwaway bracket, not the event's.** Give it locations named Arena 1 and
+  Arena 2, then run a temporary second copy of the service on another port that tracks only that
+  bracket. It adds about one request every 10 seconds. With fights started in both arenas at once,
+  each bar showed only its own.
+- **OBS 31+ positions sources from relative transforms.** If an imported scene draws as a small box
+  at the canvas centre, re-import a collection fixed by `scripts/fix-obs-transforms.cjs`. A
+  collection that OBS has already re-saved has wrong pixel positions too: restore them from the
+  repository copy. Don't just recompute the relative values.
+
 **Request budget:** for events with arenas, the service also fetches each bracket's
 location list. It does this at startup and every 10 minutes, or within a minute when a game
 references a new location. These calls share the existing rate-limited queue. If the
