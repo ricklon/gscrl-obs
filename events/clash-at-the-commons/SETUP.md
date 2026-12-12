@@ -67,8 +67,8 @@ Canvas: 1920×1080. In OBS, use Scene Collection > Import. Then, once per PC, op
 **Camera - Arena N** and add the arena camera (**Video Capture Device**: the ATEM on Windows,
 **V4L2** on Linux). Add the arena audio there too, choosing the ATEM's microphone explicitly
 rather than the default input, so a laptop mic never goes out on the stream.
-Also set **Settings > Advanced > Network > IP Family** to **IPv4 only** on each PC (see the
-show-day notes).
+Tape each PC's network cable to the floor and table, with slack at the plug (see the show-day
+notes).
 
 Each arena runs on its own PC with its own OBS and its own live service at `localhost:3000`.
 Two services with the same TrueFinals credentials share one rate limit, so give each PC its
@@ -119,13 +119,13 @@ graphics all use the names **Arena 1** and **Arena 2**.
   Arena 2, then run a temporary second copy of the service on another port that tracks only that
   bracket. It adds about one request every 10 seconds. With fights started in both arenas at once,
   each bar showed only its own.
-- **Set OBS to IPv4 only before going live.** At 14:42 the venue network stopped carrying IPv6
-  while IPv4 kept working. OBS kept retrying YouTube's IPv6 address, failing at once with
-  `RTMP_Connect, failed to connect socket`, and never fell back to IPv4. It also waited longer
-  between each retry, so the Arena 2 stream stayed down about 14 minutes; browsers kept working,
-  which hid the cause. In OBS, open **Settings > Advanced > Network** and set **IP Family** to
-  **IPv4 only**, then click Apply. The setting is saved in the OBS profile and applies the next
-  time the stream starts, so if a stream is stuck reconnecting, stop and start it.
+- **Tape down network cables; after a drop, stop and start the stream.** At 14:42 a judge backed a
+  chair into an Ethernet cable and pulled it out of its adapter, and both arena streams lost the
+  internet. OBS logged `RTMP_Connect, failed to connect socket: No such host is known` and kept
+  retrying, waiting longer between each try, so the streams stayed down about 15 minutes in all.
+  Tape every network cable along the floor, with slack at the plug, away from chairs and walkways. If a stream drops, restore the network, then click
+  **Stop Streaming** and **Start Streaming** rather than waiting for OBS's next retry. The local
+  recording keeps running through a drop.
 - **OBS 31+ positions sources from relative transforms.** If an imported scene draws as a small box
   at the canvas centre, re-import a collection fixed by `scripts/fix-obs-transforms.cjs`. A
   collection that OBS has already re-saved has wrong pixel positions too: restore them from the
