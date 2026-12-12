@@ -56,7 +56,10 @@ Sponsors show "Arena N" in the date badge):
   Use it for breaks and the awards ceremony.
 - **Schedule, Event Overview, Break Timer, Sponsors**
 
-Canvas: 1920×1080. In OBS, use Scene Collection > Import. Add each arena's camera and audio.
+Canvas: 1920×1080. In OBS, use Scene Collection > Import, or with OBS closed run
+`just import 1` or `just import 2` (`just import 2 local` for the local collection).
+Add each arena's camera and audio. On show day, `just stream 2` starts the live service
+and opens OBS on the Arena 2 collection; `just doctor` lists anything still missing.
 
 - **One PC, two OBS instances:** both use `localhost`.
 - **Two PCs:** run the TrueFinals service on one PC only, and never run two pollers with the
@@ -80,8 +83,8 @@ collections need `npm run dev` (port 8010) running from the repository in WSL.
 
    Each bracket needs its **Arena 1** and **Arena 2** locations in TrueFinals. To change a
    bracket, run `npm run setup:truefinals -- clash-at-the-commons-2026`, then restart the service.
-2. Run `npm run install:live` once. Put credentials in `services/truefinals/.env`,
-   then run `npm run start:live`. It uses the catalog's `activeEvent` (`clash-at-the-commons-2026`).
+2. Run `just setup` (or `npm run install:live`) once. Put credentials in `services/truefinals/.env`,
+   then run `just live` (or `npm run start:live`). It uses the catalog's `activeEvent` (`clash-at-the-commons-2026`).
 3. Open http://localhost:3000/api/locations. Every bracket should list both locations, each
    with an `arena` of `arena-1` or `arena-2`. A `null` arena means that location's name
    doesn't match. Rename it in TrueFinals, or add the name to `locationNames`.

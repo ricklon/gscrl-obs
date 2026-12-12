@@ -77,6 +77,8 @@ only. A location name or ID may belong to only one arena.
 2. From the repository root, run `npm run sync:events` after catalog edits. Set `activeEvent` to that event ID. Keep previous entries for reuse.
 3. Restart the server and refresh OBS browser sources and the match log.
 4. Check `/api/event` and each division's overlay before going live.
+5. If the event has new OBS scene collections, update `event_dir` and `collection_prefix`
+   in the root `justfile`, then run `npm test`.
 
 For a deployment-specific override, set `EVENT_ID` in `.env`. For example,
 `EVENT_ID=nj-champs` selects the previous season finale. Leave it blank to use
