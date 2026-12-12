@@ -104,7 +104,8 @@ test('each arena stream has its own OBS collection that never shows the other ar
   for (const n of [1, 2]) {
     for (const [suffix, origin] of [['', 'https://ricklon.github.io'], ['_Local', 'http://localhost:8010']]) {
       const c = JSON.parse(fs.readFileSync(path.join(dir, `GSCRL_Clash_at_the_Commons_2026_Arena${n}${suffix}.json`), 'utf8'));
-      assert.equal(c.scene_order.length, 8);
+      assert.equal(c.scene_order.length, 9);
+      assert.ok(c.sources.some(s => s.id === 'browser_source' && s.settings.url.includes('view=awards')));
       assert.equal(new Set(c.sources.map(s => s.uuid)).size, c.sources.length);
       const browsers = c.sources.filter(s => s.id === 'browser_source');
       for (const scene of c.sources.filter(s => s.id === 'scene')) {

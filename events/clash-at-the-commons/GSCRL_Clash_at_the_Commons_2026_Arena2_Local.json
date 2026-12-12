@@ -4,7 +4,7 @@
     {
       "prev_ver": 536936450,
       "name": "Arena 2 — Welcome",
-      "uuid": "9f7aa5eb-7fb0-4d9d-866b-7e2f2da7312b",
+      "uuid": "cd3b3bd0-24fc-40d4-be1a-a9e6ff941b85",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -40,7 +40,7 @@
     {
       "prev_ver": 536936450,
       "name": "Welcome",
-      "uuid": "ad9e85be-0aeb-4b54-9e61-a3ff78aa2bd9",
+      "uuid": "86cd2849-bed8-4b0e-9f68-5c9a88d0510a",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -49,7 +49,7 @@
         "items": [
           {
             "name": "Arena 2 — Welcome",
-            "source_uuid": "9f7aa5eb-7fb0-4d9d-866b-7e2f2da7312b",
+            "source_uuid": "cd3b3bd0-24fc-40d4-be1a-a9e6ff941b85",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -129,7 +129,7 @@
     {
       "prev_ver": 536936450,
       "name": "Arena 2 — Waiting",
-      "uuid": "c5b751c0-2194-47ae-ad52-44b213041112",
+      "uuid": "dd42080e-cc77-40d6-944c-3f0a34d6b1c0",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -165,7 +165,7 @@
     {
       "prev_ver": 536936450,
       "name": "Waiting",
-      "uuid": "93dcb25a-50c7-491b-bcfc-b44a55c1bfe5",
+      "uuid": "bd0ea4ca-9965-44a9-937f-56409b8ef72e",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -174,7 +174,7 @@
         "items": [
           {
             "name": "Arena 2 — Waiting",
-            "source_uuid": "c5b751c0-2194-47ae-ad52-44b213041112",
+            "source_uuid": "dd42080e-cc77-40d6-944c-3f0a34d6b1c0",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -254,7 +254,7 @@
     {
       "prev_ver": 536936450,
       "name": "Arena 2 — Live Fight Bar",
-      "uuid": "58266f4f-ec43-4402-877d-3df37f5bb936",
+      "uuid": "3f8f99c8-3f1a-4a9a-b159-5e89a3a7bcae",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -290,7 +290,7 @@
     {
       "prev_ver": 536936450,
       "name": "Live Fight Bar",
-      "uuid": "38c075c4-68e4-4c93-952e-dba0eaaf0771",
+      "uuid": "bfdb0650-86a2-47ea-a7ec-e19c459f41a6",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -299,7 +299,7 @@
         "items": [
           {
             "name": "Arena 2 — Live Fight Bar",
-            "source_uuid": "58266f4f-ec43-4402-877d-3df37f5bb936",
+            "source_uuid": "3f8f99c8-3f1a-4a9a-b159-5e89a3a7bcae",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -379,7 +379,7 @@
     {
       "prev_ver": 536936450,
       "name": "Arena 2 — Match Info (manual)",
-      "uuid": "17c0815a-4053-48ce-89ec-a1c4efc5b078",
+      "uuid": "7592f86a-ec3b-4d19-9c16-0bde6de469f5",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -415,7 +415,7 @@
     {
       "prev_ver": 536936450,
       "name": "Match Info (manual)",
-      "uuid": "93682c38-f66a-48a2-abc3-795fd94bd4e7",
+      "uuid": "33f25ff9-d9dc-45da-99d0-683e6abbc498",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -424,7 +424,7 @@
         "items": [
           {
             "name": "Arena 2 — Match Info (manual)",
-            "source_uuid": "17c0815a-4053-48ce-89ec-a1c4efc5b078",
+            "source_uuid": "7592f86a-ec3b-4d19-9c16-0bde6de469f5",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -504,7 +504,7 @@
     {
       "prev_ver": 536936450,
       "name": "Arena 2 — Schedule",
-      "uuid": "8a3041c8-edba-42b3-b5d3-094441344eb1",
+      "uuid": "b05eca1e-a7cd-4bf7-8156-0b052fe919a0",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -540,7 +540,7 @@
     {
       "prev_ver": 536936450,
       "name": "Schedule",
-      "uuid": "5cd1b8a1-ec10-40a0-aa02-1cc5712977b9",
+      "uuid": "0a3f22fa-4a6b-4aed-8940-fff4edda2021",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -549,7 +549,7 @@
         "items": [
           {
             "name": "Arena 2 — Schedule",
-            "source_uuid": "8a3041c8-edba-42b3-b5d3-094441344eb1",
+            "source_uuid": "b05eca1e-a7cd-4bf7-8156-0b052fe919a0",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -629,7 +629,7 @@
     {
       "prev_ver": 536936450,
       "name": "Arena 2 — Event Overview",
-      "uuid": "13d6a680-620e-4f37-ae1d-2511441d9ea0",
+      "uuid": "a35d2b9e-2abc-4bf6-994a-a631ac61c891",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -665,7 +665,7 @@
     {
       "prev_ver": 536936450,
       "name": "Event Overview",
-      "uuid": "1393e2bc-07fd-4f4b-af93-83cf9e555dc3",
+      "uuid": "50c7a57e-8d33-4d99-b535-fa47487c52e9",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -674,7 +674,132 @@
         "items": [
           {
             "name": "Arena 2 — Event Overview",
-            "source_uuid": "13d6a680-620e-4f37-ae1d-2511441d9ea0",
+            "source_uuid": "a35d2b9e-2abc-4bf6-994a-a631ac61c891",
+            "visible": true,
+            "locked": false,
+            "rot": 0,
+            "scale_ref": {
+              "x": 1920,
+              "y": 1080
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 1,
+            "group_item_backup": false,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "bounds_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {
+        "OBSBasic.SelectScene": [],
+        "libobs.show_scene_item.1": [],
+        "libobs.hide_scene_item.1": []
+      },
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "canvas_uuid": "6c69626f-6273-4c00-9d88-c5136d61696e",
+      "private_settings": {}
+    },
+    {
+      "prev_ver": 536936450,
+      "name": "Arena 2 — Awards",
+      "uuid": "caa9a327-06fc-4b90-bd79-2324e0a3cec4",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:8010/events/clash-at-the-commons/event-info.html?arena=2&view=awards&hidecontrols=true",
+        "width": 1920,
+        "height": 1080,
+        "reroute_audio": false,
+        "webpage_control_level": 1
+      },
+      "mixers": 255,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {
+        "libobs.mute": [],
+        "libobs.unmute": [],
+        "libobs.push-to-mute": [],
+        "libobs.push-to-talk": [],
+        "ObsBrowser.Refresh": []
+      },
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "prev_ver": 536936450,
+      "name": "Awards",
+      "uuid": "a831bca2-15f3-42db-a8a6-876680b35c80",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "custom_size": false,
+        "id_counter": 1,
+        "items": [
+          {
+            "name": "Arena 2 — Awards",
+            "source_uuid": "caa9a327-06fc-4b90-bd79-2324e0a3cec4",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -754,7 +879,7 @@
     {
       "prev_ver": 536936450,
       "name": "Arena 2 — Break Timer",
-      "uuid": "af89e9be-6583-4818-ae69-a71c1a66c44a",
+      "uuid": "8299f688-70de-416e-9ca0-5d50d044342f",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -792,7 +917,7 @@
     {
       "prev_ver": 536936450,
       "name": "Break Timer",
-      "uuid": "05626f5d-68a8-4709-b856-3c549e5de9b8",
+      "uuid": "ae054896-64d7-4b8c-a717-226c75abf581",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -801,7 +926,7 @@
         "items": [
           {
             "name": "Arena 2 — Break Timer",
-            "source_uuid": "af89e9be-6583-4818-ae69-a71c1a66c44a",
+            "source_uuid": "8299f688-70de-416e-9ca0-5d50d044342f",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -881,7 +1006,7 @@
     {
       "prev_ver": 536936450,
       "name": "Arena 2 — Sponsors",
-      "uuid": "55cf3600-3d9b-4209-8df0-5cd8b45443f1",
+      "uuid": "8a79e461-6ae3-4362-94df-a1ab14f01596",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -917,7 +1042,7 @@
     {
       "prev_ver": 536936450,
       "name": "Sponsors",
-      "uuid": "c3b2ac52-9239-4933-8d7e-7d7bf66e20c5",
+      "uuid": "b72d38e7-e155-4747-b59d-340a5dcf1ef2",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -926,7 +1051,7 @@
         "items": [
           {
             "name": "Arena 2 — Sponsors",
-            "source_uuid": "55cf3600-3d9b-4209-8df0-5cd8b45443f1",
+            "source_uuid": "8a79e461-6ae3-4362-94df-a1ab14f01596",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -1023,6 +1148,9 @@
     },
     {
       "name": "Event Overview"
+    },
+    {
+      "name": "Awards"
     },
     {
       "name": "Break Timer"
