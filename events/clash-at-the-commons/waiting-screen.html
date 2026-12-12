@@ -69,6 +69,7 @@
     .loader-ring svg {
       width: 100%;
       height: 100%;
+      overflow: visible; /* let the glow draw past the SVG box */
       animation: spin 3s linear infinite;
     }
 
@@ -83,8 +84,8 @@
       stroke: var(--gscrl-primary);
       stroke-width: 6;
       stroke-linecap: round;
-      stroke-dasharray: 188;
-      stroke-dashoffset: 47;
+      stroke-dasharray: 170; /* 2πr, r=27 */
+      stroke-dashoffset: 42; /* 25% gap */
       filter: drop-shadow(0 0 6px var(--gscrl-primary));
     }
 
@@ -187,8 +188,8 @@
 
     <div class="loader-ring">
       <svg viewBox="0 0 64 64">
-        <circle class="track" cx="32" cy="32" r="30"/>
-        <circle class="fill" cx="32" cy="32" r="30"/>
+        <circle class="track" cx="32" cy="32" r="27"/>
+        <circle class="fill" cx="32" cy="32" r="27"/>
       </svg>
       <div class="loader-inner">SOON</div>
     </div>
