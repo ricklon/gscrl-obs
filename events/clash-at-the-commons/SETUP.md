@@ -44,25 +44,33 @@ neither arena's bar.
 | Arena 1 | `GSCRL_Clash_at_the_Commons_2026_Arena1.json` | `GSCRL_Clash_at_the_Commons_2026_Arena1_Local.json` |
 | Arena 2 | `GSCRL_Clash_at_the_Commons_2026_Arena2.json` | `GSCRL_Clash_at_the_Commons_2026_Arena2_Local.json` |
 
-Each has 9 scenes, all pinned to that arena (Welcome, Waiting, Schedule, Overview, Awards and
-Sponsors show "Arena N" in the date badge):
+Each has 11 scenes, all pinned to that arena (Welcome, Waiting, Schedule, Overview, Awards and
+Sponsors show "Arena N" in the date badge). The fight scenes use the Mechanical Mayhem layout:
 
 - **Welcome, Waiting**
-- **Live Fight Bar:** `http://localhost:3000/matchbar.html?arena=arena-N`, 1920×48 at y=1032.
-  It shows the bots fighting in that arena now, or the next called fight there, with the
-  arena's latest result. Add this source to your camera scene.
+- **Fight:** the camera, with the live TrueFinals overlays on top:
+  - **Arena N Match Bar** (`http://localhost:3000/matchbar.html?arena=arena-N`): a 1500×100
+    source scaled 1.28× at the top, so it spans the full width. It shows the bots fighting in
+    that arena now, or the next called fight there, with the arena's latest result.
+  - **Arena N Next Up** (`overlay.html?arena=arena-N`), hidden: a large Now Fighting / Up Next /
+    Last Result card (500×320 scaled 2.732×, just below the bar). Show it to introduce a fight.
+  - **Clash … Bracket**, hidden: one TrueFinals bracket view per class.
+- **Between Matches:** the camera with the Sponsors page over it.
 - **Match Info (manual):** the static 1920×300 bar at y=780. Use it if TrueFinals is down.
 - **Awards:** trophy photos, the 1st/2nd/3rd podium and today's classes (`event-info.html?view=awards`).
   Use it for breaks and the awards ceremony.
 - **Schedule, Event Overview, Break Timer, Sponsors**
+- **Camera - Arena N:** a component scene used by Fight and Between Matches. It ships empty
+  because capture devices differ per PC.
 
-Canvas: 1920×1080. In OBS, use Scene Collection > Import. Add each arena's camera and audio.
+Canvas: 1920×1080. In OBS, use Scene Collection > Import. Then, once per PC, open
+**Camera - Arena N** and add the arena camera (**Video Capture Device**: the ATEM on Windows,
+**V4L2** on Linux). Add the arena audio there too, choosing the ATEM's microphone explicitly
+rather than the default input, so a laptop mic never goes out on the stream.
 
-- **One PC, two OBS instances:** both use `localhost`.
-- **Two PCs:** run the TrueFinals service on one PC only, and never run two pollers with the
-  same credentials. On the other PC, change the Live Fight Bar URL from `localhost` to that
-  PC's LAN address, for example `http://192.168.1.20:3000/matchbar.html?arena=arena-2`.
-  Allow port 3000 through its firewall.
+Each arena runs on its own PC with its own OBS and its own live service at `localhost:3000`.
+Two services with the same TrueFinals credentials share one rate limit, so give each PC its
+own API key in `services/truefinals/.env` if you can. Both pollers back off on HTTP 429.
 
 Hosted collections need this change merged to `main` so Pages publishes it. Local
 collections need `npm run dev` (port 8010) running from the repository in WSL.

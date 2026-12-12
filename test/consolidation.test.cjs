@@ -104,20 +104,42 @@ test('each arena stream has its own OBS collection that never shows the other ar
   for (const n of [1, 2]) {
     for (const [suffix, origin] of [['', 'https://ricklon.github.io'], ['_Local', 'http://localhost:8010']]) {
       const c = JSON.parse(fs.readFileSync(path.join(dir, `GSCRL_Clash_at_the_Commons_2026_Arena${n}${suffix}.json`), 'utf8'));
-      assert.equal(c.scene_order.length, 9);
+      assert.deepEqual(c.scene_order.map(s => s.name), ['Welcome', 'Waiting', 'Fight', 'Between Matches',
+        'Match Info (manual)', 'Schedule', 'Event Overview', 'Awards', 'Break Timer', 'Sponsors', `Camera - Arena ${n}`]);
       assert.ok(c.sources.some(s => s.id === 'browser_source' && s.settings.url.includes('view=awards')));
       assert.equal(new Set(c.sources.map(s => s.uuid)).size, c.sources.length);
+      assert.equal(new Set(c.sources.map(s => s.name)).size, c.sources.length);
       const browsers = c.sources.filter(s => s.id === 'browser_source');
-      for (const scene of c.sources.filter(s => s.id === 'scene')) {
-        for (const item of scene.settings.items) assert.ok(browsers.some(b => b.uuid === item.source_uuid));
+      const scenes = c.sources.filter(s => s.id === 'scene');
+      assert.equal(scenes.length, c.scene_order.length);
+      for (const scene of scenes) {
+        for (const item of scene.settings.items) assert.ok(c.sources.some(s => s.uuid === item.source_uuid && s.name === item.name));
       }
+      // Mechanical Mayhem fight layout: shared camera scene (empty: devices differ per PC) under the live overlays.
+      const byName = name => c.sources.find(s => s.name === name);
+      const camera = byName(`Camera - Arena ${n}`);
+      assert.deepEqual(camera.settings.items, []);
+      const fight = byName('Fight').settings.items;
+      assert.equal(fight[0].source_uuid, camera.uuid);
+      assert.equal(byName('Between Matches').settings.items[0].source_uuid, camera.uuid);
+      const top = fight.at(-1), bar = c.sources.find(s => s.uuid === top.source_uuid);
+      assert.match(bar.settings.url, /\/matchbar\.html\?/);
+      assert.ok(top.visible && top.pos.y === 0 && Math.round(1500 * top.scale.x) === 1920);
+      const card = fight.find(i => i.name === `Arena ${n} Next Up`);
+      assert.ok(card && !card.visible && card.pos.y >= 64);
+      const bracketIds = loadEvent(CLASH, catalog).divisions.map(d => d.tournamentId);
       for (const b of browsers) {
         const url = new URL(b.settings.url);
         if (url.origin === 'http://localhost:3000') {
-          // Live TrueFinals bar: pinned to this arena, 1920x48 strip.
+          // Live TrueFinals overlays: pinned to this arena, at the Mechanical Mayhem sizes.
           assert.ok(fs.existsSync(path.join(__dirname, '..', 'services/truefinals/public', url.pathname)));
           assert.equal(url.searchParams.get('arena'), `arena-${n}`);
-          assert.deepEqual([b.settings.width, b.settings.height], [1920, 48]);
+          assert.deepEqual([b.settings.width, b.settings.height], url.pathname === '/matchbar.html' ? [1500, 100] : [500, 320]);
+          continue;
+        }
+        if (url.origin === 'https://truefinals.com') {
+          assert.ok(bracketIds.includes(url.pathname.split('/').at(-1)));
+          assert.ok(!fight.find(i => i.source_uuid === b.uuid).visible);
           continue;
         }
         assert.equal(url.origin, origin);
