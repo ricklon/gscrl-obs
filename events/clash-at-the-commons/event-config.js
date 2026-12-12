@@ -18,8 +18,8 @@ const EventConfig = {
     "Turnabot"
   ],
   "arenas": [
-    "Arena 1",
-    "Arena 2"
+    "Black Arena",
+    "Blue Arena"
   ],
   "days": {
     "1": {

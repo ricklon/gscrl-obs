@@ -32,6 +32,11 @@ The overlays match arenas by **location name**, so no IDs need copying:
 > named **Arena 1** and **Arena 2**. Then assign or start each fight at the location
 > where it is actually fighting.
 
+**Arena 1 is the Black Arena** (the `gscrl-stream2` station) and **Arena 2 is the Blue Arena**.
+On-screen graphics say "Black Arena" and "Blue Arena". In TrueFinals, either name works for each
+location: "Arena 1" or "Black Arena", and "Arena 2" or "Blue Arena". The keys `arena-1` and `arena-2`
+in OBS URLs are unchanged.
+
 Matching ignores case and extra spaces. To use other names (for example "Cage A"),
 add them to that arena's `locationNames` in `config/events.json`. If names can't be
 used, pin exact IDs with `locationIds`. A fight with no location assigned appears on

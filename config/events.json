@@ -173,12 +173,18 @@
       "arenas": [
         {
           "key": "arena-1",
-          "name": "Arena 1",
+          "name": "Black Arena",
+          "locationNames": [
+            "Arena 1"
+          ],
           "locationIds": []
         },
         {
           "key": "arena-2",
-          "name": "Arena 2",
+          "name": "Blue Arena",
+          "locationNames": [
+            "Arena 2"
+          ],
           "locationIds": []
         }
       ],
@@ -201,8 +207,8 @@
           "Turnabot"
         ],
         "arenas": [
-          "Arena 1",
-          "Arena 2"
+          "Black Arena",
+          "Blue Arena"
         ],
         "days": {
           "1": {

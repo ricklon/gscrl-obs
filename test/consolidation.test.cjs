@@ -93,6 +93,10 @@ test('arenas match TrueFinals locations by name in every bracket, or by explicit
   const event = loadEvent(CLASH, catalog, {requireBrackets:false});
   assert.equal(arenaForLocation(event, 'ants-loc-1', 'Arena 1').key, 'arena-1');
   assert.equal(arenaForLocation(event, 'beetles-loc-9', '  arena   2 ').key, 'arena-2');
+  // Arena 1 is the Black Arena and Arena 2 the Blue Arena; TrueFinals locations may use either name.
+  assert.deepEqual(event.arenas.map(a => a.name), ['Black Arena', 'Blue Arena']);
+  assert.equal(arenaForLocation(event, 'fairies-loc-1', 'Black Arena').key, 'arena-1');
+  assert.equal(arenaForLocation(event, 'plants-loc-2', 'blue arena').key, 'arena-2');
   assert.equal(arenaForLocation(event, 'x', 'Arena 3'), null);
   assert.equal(arenaForLocation(event, 'x', null), null);
   const pinned = { arenas: [{ key: 'arena-1', name: 'Arena 1', locationIds: ['cage-a'] }] };
