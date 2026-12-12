@@ -206,6 +206,9 @@ function buildMatchLog(tournamentIds) {
         state: g.state,
         activeSince: g.activeSince,  // ms epoch — match started
         endTime: g.endTime ?? null,  // ms epoch — match ended (null if still active)
+        // Where it was fought, so the log can be split per arena (cached names; no extra request).
+        locationID: g.locationID ?? null,
+        locationName: (g.locationID && locationCache[id]?.names?.[g.locationID]) ?? null,
       });
     }
   }
