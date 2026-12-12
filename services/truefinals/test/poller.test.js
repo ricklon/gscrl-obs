@@ -146,6 +146,20 @@ test('a failed location fetch still publishes games, and events without arenas s
   assert.equal(plain.requests.filter(r => r.path.endsWith('/locations')).length, 0);
 });
 
+test('the match log records where each fight was fought, for per-arena chapters', async () => {
+  const games = [
+    { id: 'g1', name: 'W:1-1', state: 'done', activeSince: 5, endTime: 9, locationID: 'a1', slots: [] },
+    { id: 'g2', name: 'W:1-2', state: 'active', activeSince: 7, locationID: 'a2', slots: [] },
+    { id: 'g3', name: 'W:1-3', state: 'done', activeSince: 3, endTime: 4, slots: [] },
+    { id: 'g4', name: 'W:1-4', state: 'called', slots: [] },
+  ];
+  const h = harness(() => games, () => [{ id: 'a1', name: 'Arena 1' }, { id: 'a2', name: 'Arena 2' }]);
+  await h.api.poll(['a'], { withLocations: true });
+  const log = h.api.buildMatchLog(['a']);
+  assert.deepEqual(JSON.parse(JSON.stringify(log.map(e => [e.gameId, e.locationID, e.locationName]))),
+    [['g3', null, null], ['g1', 'a1', 'Arena 1'], ['g2', 'a2', 'Arena 2']]);
+});
+
 test('browser inline scripts parse', () => {
   for (const file of ['overlay', 'matchbar', 'matchlog']) {
     const html = fs.readFileSync(`public/${file}.html`, 'utf8');

@@ -24,8 +24,14 @@ app.get('/api/story', async (req, res) => {
   })) });
 });
 
+// Each entry names its arena (by location, as the overlays match it) and its division, so the
+// match log can make per-arena YouTube chapters. The response stays an array.
 app.get('/api/matchlog', async (req, res) => {
-  res.json(buildMatchLog(TOURNAMENT_IDS));
+  res.json(buildMatchLog(TOURNAMENT_IDS).map(entry => ({
+    ...entry,
+    arena: arenaForLocation(event, entry.locationID, entry.locationName)?.key ?? null,
+    division: event.divisions.find(d => d.tournamentId === entry.tournamentId)?.name ?? null,
+  })));
 });
 
 app.get('/api/locations', (req, res) => {

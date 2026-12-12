@@ -50,6 +50,8 @@
       color: var(--gray);
     }
     input[type="datetime-local"],
+    input[type="password"],
+    select,
     input[type="text"].offset-input {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -61,6 +63,8 @@
       outline: none;
     }
     input[type="datetime-local"]:focus,
+    input[type="password"]:focus,
+    select:focus,
     input[type="text"].offset-input:focus { border-color: var(--teal); }
     input[type="text"].offset-input { width: 90px; font-family: 'JetBrains Mono', monospace; }
 
@@ -200,6 +204,24 @@
   <button class="secondary" onclick="clearOffset()">Clear Offset</button>
 </div>
 
+<!-- Fill the start time from this PC's OBS (Tools > WebSocket Server Settings). The password is not saved. -->
+<div class="controls">
+  <div class="field">
+    <label>OBS WebSocket port</label>
+    <input type="text" id="obs-port" class="offset-input" value="4455" maxlength="5">
+  </div>
+  <div class="field">
+    <label>OBS WebSocket password</label>
+    <input type="password" id="obs-password" autocomplete="off">
+  </div>
+  <div class="field">
+    <label>Start of</label>
+    <select id="obs-output"><option value="stream">Stream</option><option value="record">Recording</option></select>
+  </div>
+  <button class="secondary" onclick="startFromObs()">Get start from OBS</button>
+  <span class="status-bar" id="obs-status"></span>
+</div>
+
 <div class="status-bar" id="status">Loading…</div>
 
 <div class="table-wrap">
@@ -207,6 +229,8 @@
     <thead>
       <tr>
         <th>Chapter Time</th>
+        <th>Arena</th>
+        <th>Class</th>
         <th>Match</th>
         <th>Bracket · Round</th>
         <th>Winner</th>
@@ -274,6 +298,11 @@
 
   let STORAGE_KEY;
   let FIGHT_OFFSET_KEY;
+  // ?arena=arena-1 keeps only fights at that arena (by TrueFinals location), so each stream gets
+  // its own chapters. Without it, every fight is listed with its arena.
+  const ARENA = new URLSearchParams(location.search).get('arena')?.toLowerCase() || null;
+  let arenaNames = {};
+  let allMatches = [];
 
 
   function initStreamStart() {
@@ -306,6 +335,11 @@
     else localStorage.removeItem(FIGHT_OFFSET_KEY);
   }
 
+  function chapterTitle(m) {
+    const round = `${m.bracket} ${m.round}`.trim();
+    return `${m.division ? m.division + ': ' : ''}${m.player1} vs ${m.player2}${round ? ` (${round})` : ''}`;
+  }
+
   function render() {
     const offset = getOffset();
     const fightOffsetMs = getFightOffsetMs();
@@ -326,6 +360,8 @@
 
       return `<tr class="${m.state === 'active' ? 'active-row' : ''}">
         <td>${timeCell}</td>
+        <td>${m.arena ? arenaNames[m.arena] ?? m.arena : '<span class="status-active">No arena</span>'}</td>
+        <td>${m.division ?? '—'}</td>
         <td>${m.player1} <span style="color:var(--gray)">vs</span> ${m.player2} ${statusCell}</td>
         <td><span class="bracket">${m.bracket} · ${m.round}</span></td>
         <td>${winnerCell}</td>
@@ -342,22 +378,25 @@
       for (const m of matches) {
         const relMs = (m.activeSince - offset) + fightOffsetMs;
         if (relMs < 0) continue;
-        lines.push(`${fmtRelative(relMs)} ${m.player1} vs ${m.player2} (${m.bracket} ${m.round})`);
+        lines.push(`${fmtRelative(relMs)} ${chapterTitle(m)}`);
       }
       chaptersEl.value = lines.join('\n');
     } else if (offset === null) {
-      chaptersEl.value = matches.map(m =>
-        `${fmtWall(m.activeSince)} ${m.player1} vs ${m.player2} (${m.bracket} ${m.round})`
-      ).join('\n');
+      chaptersEl.value = matches.map(m => `${fmtWall(m.activeSince)} ${chapterTitle(m)}`).join('\n');
     }
   }
 
   async function refresh() {
     try {
       const res = await fetch('/api/matchlog');
-      matches = await res.json();
+      allMatches = await res.json();
+      matches = ARENA ? allMatches.filter(m => m.arena === ARENA) : allMatches;
+      const unassigned = allMatches.filter(m => !m.arena).length;
       document.getElementById('status').textContent =
-        `${matches.length} match${matches.length !== 1 ? 'es' : ''} logged · last refreshed ${new Date().toLocaleTimeString()}`;
+        `${matches.length} match${matches.length !== 1 ? 'es' : ''} logged` +
+        (ARENA ? ` at ${arenaNames[ARENA] ?? ARENA}` : '') +
+        (unassigned ? ` · ${unassigned} with no arena (set the location in TrueFinals)` : '') +
+        ` · last refreshed ${new Date().toLocaleTimeString()}`;
       render();
     } catch (e) {
       document.getElementById('status').textContent = 'Error loading match log';
@@ -385,20 +424,86 @@
   document.getElementById('stream-start').addEventListener('input', () => { saveStreamStart(); render(); });
   document.getElementById('fight-offset').addEventListener('input', () => { saveFightOffset(); render(); });
 
+  // OBS WebSocket v5: how long the stream (or recording) has run gives its start time.
+  async function sha256b64(text) {
+    const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return btoa(String.fromCharCode(...new Uint8Array(hash)));
+  }
+
+  function obsOutputDuration(port, password, output) {
+    return new Promise((resolve, reject) => {
+      const ws = new WebSocket(`ws://localhost:${port}`);
+      const fail = msg => { ws.close(); reject(new Error(msg)); };
+      const timer = setTimeout(() => fail('OBS did not answer. Is its WebSocket server on?'), 5000);
+      ws.onerror = () => fail('Could not connect. Check OBS Tools > WebSocket Server Settings.');
+      ws.onclose = e => { if (e.code === 4009) fail('Wrong OBS WebSocket password.'); };
+      ws.onmessage = async ({ data }) => {
+        const msg = JSON.parse(data);
+        if (msg.op === 0) {
+          const identify = { rpcVersion: 1 };
+          const auth = msg.d.authentication;
+          if (auth) {
+            if (!password) return fail('This OBS needs its WebSocket password.');
+            identify.authentication = await sha256b64(await sha256b64(password + auth.salt) + auth.challenge);
+          }
+          ws.send(JSON.stringify({ op: 1, d: identify }));
+        } else if (msg.op === 2) {
+          const requestType = output === 'record' ? 'GetRecordStatus' : 'GetStreamStatus';
+          ws.send(JSON.stringify({ op: 6, d: { requestType, requestId: 'start' } }));
+        } else if (msg.op === 7) {
+          clearTimeout(timer);
+          ws.close();
+          const { requestStatus, responseData } = msg.d;
+          if (!requestStatus.result) return reject(new Error(requestStatus.comment || 'OBS request failed'));
+          if (!responseData.outputActive) return reject(new Error(`OBS is not ${output === 'record' ? 'recording' : 'streaming'}.`));
+          resolve(responseData.outputDuration);
+        }
+      };
+    });
+  }
+
+  function toLocalInput(epochMs) {
+    const d = new Date(epochMs);
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  }
+
+  async function startFromObs() {
+    const status = document.getElementById('obs-status');
+    const output = document.getElementById('obs-output').value;
+    status.textContent = 'Asking OBS…';
+    try {
+      const duration = await obsOutputDuration(document.getElementById('obs-port').value.trim() || '4455',
+        document.getElementById('obs-password').value, output);
+      const start = Date.now() - duration;
+      document.getElementById('stream-start').value = toLocalInput(start);
+      saveStreamStart();
+      render();
+      status.textContent = `${output === 'record' ? 'Recording' : 'Stream'} started at ${fmtWall(start)} (from OBS).`;
+    } catch (e) {
+      status.textContent = e.message;
+    }
+  }
+
   async function init() {
     try {
       const res = await fetch('/api/event');
       if (!res.ok) throw new Error('Event unavailable');
       const event = await res.json();
-      document.querySelector('h1').textContent = `${event.name} — Match Log`;
-      document.title = `${event.name} — Match Log`;
-      STORAGE_KEY = `gscrl:${event.id}:stream-start`;
-      FIGHT_OFFSET_KEY = `gscrl:${event.id}:fight-offset`;
+      arenaNames = Object.fromEntries((event.arenas ?? []).map(a => [a.key, a.name]));
+      if (ARENA && !arenaNames[ARENA]) throw new Error('Unknown arena');
+      const heading = `${event.name}${ARENA ? ' — ' + arenaNames[ARENA] : ''} — Match Log`;
+      document.querySelector('h1').textContent = heading;
+      document.title = heading;
+      // Each arena's stream has its own start time; the all-arenas view keeps the original keys.
+      const scope = ARENA ? `${event.id}:${ARENA}` : event.id;
+      STORAGE_KEY = `gscrl:${scope}:stream-start`;
+      FIGHT_OFFSET_KEY = `gscrl:${scope}:fight-offset`;
       initStreamStart();
       refresh();
       setInterval(refresh, 15000);
     } catch (e) {
-      document.getElementById('status').textContent = 'Unable to load event. Reload to retry.';
+      document.getElementById('status').textContent = e.message === 'Unknown arena'
+        ? `Unknown arena "${ARENA}". Use ?arena=arena-1 or ?arena=arena-2.` : 'Unable to load event. Reload to retry.';
     }
   }
   init();
