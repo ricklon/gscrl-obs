@@ -110,6 +110,9 @@ graphics all use the names **Arena 1** and **Arena 2**.
   queued there stays off the bar until then.
 - **Keep one active fight per arena.** If two fights are active at the same arena, the bar shows
   only one. Finish or un-start a fight before starting the next one there.
+- **Arena 2's red corner is on the right of its camera.** TrueFinals' first slot (red) shows on
+  the left of the bar by default, so the Arena 2 Match Bar and Next Up URLs carry `&swap=true`.
+  A station that imported Arena 2 before this change must add `&swap=true` to both URLs itself.
 - **Rehearse with a throwaway bracket, not the event's.** Give it locations named Arena 1 and
   Arena 2, then run a temporary second copy of the service on another port that tracks only that
   bracket. It adds about one request every 10 seconds. With fights started in both arenas at once,

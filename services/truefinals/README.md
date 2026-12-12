@@ -63,6 +63,10 @@ spacing. Optional `locationNames` aliases and exact `locationIds` also match.
 `?arena=` takes precedence over `?tournament=`. An unknown arena, or a game at
 another location or with none, never shows.
 
+Add `&swap=true` to either overlay to mirror it: TrueFinals' second slot shows on the
+left, and its score and check-in dot move with it. Use it for an arena whose first-slot
+(red) corner is on the right of that arena's camera. Without it the first slot is on the left.
+
 For events with arenas, the poller also fetches each bracket's location list. It does
 this at startup and every 10 minutes, or within a minute when a game references an
 unseen location. These calls go through the shared rate-limited queue. A failed location fetch

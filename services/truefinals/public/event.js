@@ -11,6 +11,20 @@ window.withDivisions = function (tournament) {
   return { ...tournament, nowFighting: tag('nowFighting'), upNext: tag('upNext'), result: tag('result') };
 };
 
+// ?swap=true mirrors the overlays: TrueFinals' second slot shows on the left. Use it for an
+// arena whose first-slot (red) corner is on the right of that arena's camera.
+window.swapSides = new URLSearchParams(location.search).get('swap') === 'true';
+window.orientGame = function (game) {
+  if (!game || !window.swapSides) return game;
+  return { ...game, player1: game.player2, player2: game.player1, score1: game.score2, score2: game.score1,
+    checkedIn1: game.checkedIn2, checkedIn2: game.checkedIn1 };
+};
+window.orientGames = function (selection) {
+  if (!selection || !window.swapSides) return selection;
+  const flip = list => (selection[list] ?? []).map(window.orientGame);
+  return { ...selection, nowFighting: flip('nowFighting'), upNext: flip('upNext'), result: flip('result') };
+};
+
 window.selectTournament = function (tournaments) {
   const requested = new URLSearchParams(location.search).get('tournament')?.toLowerCase();
   if (requested) {
