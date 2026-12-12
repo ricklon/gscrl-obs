@@ -281,7 +281,7 @@
       const res  = await fetch('/api/story');
       const data = await res.json();
       const tournaments = data?.tournaments ?? [];
-      const t = selectArenaGames(tournaments, data?.event) ?? withDivisions(selectTournament(tournaments));
+      const t = orientGames(selectArenaGames(tournaments, data?.event) ?? withDivisions(selectTournament(tournaments)));
       const active = t?.nowFighting?.[0] ?? null;
       const called = t?.upNext?.[0] ?? null;
       renderBar(active || called, !active && !!called);

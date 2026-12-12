@@ -1010,7 +1010,7 @@
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
-        "url": "http://localhost:3000/matchbar.html?arena=arena-2",
+        "url": "http://localhost:3000/matchbar.html?arena=arena-2&swap=true",
         "width": 1500,
         "height": 100,
         "reroute_audio": false,
@@ -1046,7 +1046,7 @@
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
-        "url": "http://localhost:3000/overlay.html?arena=arena-2",
+        "url": "http://localhost:3000/overlay.html?arena=arena-2&swap=true",
         "width": 500,
         "height": 320,
         "reroute_audio": false,

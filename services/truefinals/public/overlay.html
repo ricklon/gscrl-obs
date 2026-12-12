@@ -222,7 +222,7 @@
         return;
       }
 
-      const t = selectArenaGames(data.tournaments, data.event) ?? withDivisions(selectTournament(data.tournaments));
+      const t = orientGames(selectArenaGames(data.tournaments, data.event) ?? withDivisions(selectTournament(data.tournaments)));
       if (!t) {
         root.innerHTML = '<div class="beat"><span class="no-data">No tournament data</span></div>';
         return;

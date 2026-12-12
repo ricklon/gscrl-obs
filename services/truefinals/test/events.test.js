@@ -116,3 +116,25 @@ test('arena and tournament selection label every fight with its weight class', (
   assert.deepEqual(pinned.upNext.map(g => g.division), ['Beetles']);
   assert.equal(context.window.withDivisions(undefined), undefined);
 });
+
+test('swap=true mirrors fighters, scores and check-ins; without it games are untouched', () => {
+  const load = search => {
+    const context = { window: {}, location: { search }, URLSearchParams };
+    vm.runInNewContext(fs.readFileSync('public/event.js', 'utf8'), context);
+    return context.window;
+  };
+  const game = { name: 'W:1-2', player1: 'Kilico', player2: 'Derpier', score1: 2, score2: 0, checkedIn1: true, checkedIn2: false };
+  const selection = { nowFighting: [game], upNext: [game], result: [game] };
+
+  const plain = load('?arena=arena-2');
+  assert.equal(plain.orientGames(selection), selection);
+
+  const mirrored = load('?arena=arena-2&swap=true').orientGames(selection);
+  for (const list of ['nowFighting', 'upNext', 'result']) {
+    assert.deepEqual({ ...mirrored[list][0] }, {
+      name: 'W:1-2', player1: 'Derpier', player2: 'Kilico', score1: 0, score2: 2, checkedIn1: false, checkedIn2: true,
+    });
+  }
+  assert.equal(game.player1, 'Kilico', 'the shared story object is not mutated');
+  assert.equal(load('?swap=true').orientGames(null), null);
+});
