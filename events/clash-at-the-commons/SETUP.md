@@ -99,6 +99,8 @@ collections need `npm run dev` (port 8010) running from the repository in WSL.
 
 ### Show-day notes (December 12, 2026)
 
+Results, the day's timeline and lessons for next time are in [SHOW-NOTES.md](SHOW-NOTES.md).
+
 Learned while preparing Arena 1 and Arena 2. The arenas, the YouTube streams, TrueFinals and the
 graphics all use the names **Arena 1** and **Arena 2**.
 
