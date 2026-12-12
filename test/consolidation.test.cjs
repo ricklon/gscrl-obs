@@ -150,3 +150,24 @@ test('each arena stream has its own OBS collection that never shows the other ar
     }
   }
 });
+
+test('OBS collections keep relative transforms in step with absolute ones (OBS 31+ loads the relative values)', () => {
+  const { inconsistentItems, fixCollection, trackedCollections, expectedRelative } = require('../scripts/fix-obs-transforms.cjs');
+  const files = trackedCollections();
+  assert.ok(files.length >= 7, 'expected every event collection to be found');
+  for (const file of files) {
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    assert.deepEqual(inconsistentItems(data), [], path.relative(path.join(__dirname, '..'), file));
+  }
+  // A full-canvas item at the top-left: origin is the canvas centre, unit is half the height.
+  const fullCanvas = { pos: { x: 0, y: 0 }, bounds: { x: 1920, y: 1080 }, scale: { x: 1, y: 1 } };
+  const want = expectedRelative(fullCanvas, { w: 1920, h: 1080 });
+  assert.deepEqual(want.pos_rel, { x: -1920 / 1080, y: -1 });
+  assert.deepEqual(want.bounds_rel, { x: 1920 / 540, y: 2 });
+  // The stale form that shrank Welcome into a 540x540 box at the canvas centre is caught and fixed.
+  const stale = { resolution: '1920x1080', sources: [{ id: 'scene', name: 'Welcome', settings: { items: [
+    { ...fullCanvas, name: 'Welcome', pos_rel: { x: 0, y: 0 }, bounds_rel: { x: 1, y: 1 }, scale_rel: { x: 1, y: 1 }, scale_ref: { x: 1920, y: 1080 } },
+  ] } }] };
+  assert.deepEqual(inconsistentItems(stale), ['Welcome / Welcome']);
+  assert.deepEqual(inconsistentItems(fixCollection(stale)), []);
+});

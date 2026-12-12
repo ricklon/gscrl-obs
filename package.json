@@ -16,7 +16,7 @@
     "install:live": "pnpm --dir services/truefinals install --frozen-lockfile",
     "sync:events": "node scripts/sync-events.cjs",
     "build:static": "node scripts/build-static.cjs",
-    "check": "node scripts/sync-events.cjs --check && node scripts/check.cjs && npm --prefix services/truefinals run check"
+    "check": "node scripts/sync-events.cjs --check && node scripts/fix-obs-transforms.cjs --check && node scripts/check.cjs && npm --prefix services/truefinals run check"
   },
   "keywords": [
     "obs",
