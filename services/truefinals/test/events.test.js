@@ -96,3 +96,23 @@ test('arena selection spans divisions and never shows another arena', () => {
     assert.deepEqual([none.nowFighting, none.upNext, none.result], [[], [], []]);
   }
 });
+
+test('arena and tournament selection label every fight with its weight class', () => {
+  const context = { window: {}, location: { search: '?arena=arena-1' }, URLSearchParams };
+  vm.runInNewContext(fs.readFileSync('public/event.js', 'utf8'), context);
+  const event = { arenas: [{ key: 'arena-1', name: 'Arena 1' }, { key: 'arena-2', name: 'Arena 2' }] };
+  const at = (id, arena, extra = {}) => ({ id, locationID: id, locationName: arena, ...extra });
+  const tournaments = [
+    { division: { key: 'ants', name: 'Ants' }, nowFighting: [at('ant', 'Arena 1')], upNext: [at('ant-2', 'Arena 2')], result: [at('ant-old', 'Arena 1', { endTime: 1 })] },
+    { division: { key: 'beetles', name: 'Beetles' }, nowFighting: [], upNext: [at('beetle', 'Arena 1')], result: [] },
+    { nowFighting: [], upNext: [at('unlabelled', 'Arena 1')], result: [] },
+  ];
+  const one = context.window.selectArenaGames(tournaments, event);
+  assert.deepEqual(one.nowFighting.map(g => [g.id, g.division]), [['ant', 'Ants']]);
+  assert.deepEqual(one.upNext.map(g => [g.id, g.division]), [['beetle', 'Beetles'], ['unlabelled', null]]);
+  assert.deepEqual(one.result.map(g => g.division), ['Ants']);
+  assert.equal(tournaments[0].nowFighting[0].division, undefined, 'source data is not mutated');
+  const pinned = context.window.withDivisions(tournaments[1]);
+  assert.deepEqual(pinned.upNext.map(g => g.division), ['Beetles']);
+  assert.equal(context.window.withDivisions(undefined), undefined);
+});

@@ -1,4 +1,16 @@
 // Shared selection keeps stable OBS URLs working across event transitions.
+
+// Each game carries its division name (Fairies, Plants, Ants, Beetles) so overlays can show
+// the weight class; arena mode merges games from every bracket, so it can't be read from one.
+function tagDivision(game, tournament) {
+  return { ...game, division: game.division ?? tournament?.division?.name ?? null };
+}
+window.withDivisions = function (tournament) {
+  if (!tournament) return tournament;
+  const tag = list => (tournament[list] ?? []).map(g => tagDivision(g, tournament));
+  return { ...tournament, nowFighting: tag('nowFighting'), upNext: tag('upNext'), result: tag('result') };
+};
+
 window.selectTournament = function (tournaments) {
   const requested = new URLSearchParams(location.search).get('tournament')?.toLowerCase();
   if (requested) {
@@ -26,7 +38,7 @@ window.selectArenaGames = function (tournaments, event) {
   const ids = new Set(arena?.locationIds ?? []);
   const names = new Set(arena ? [arena.name, ...(arena.locationNames ?? [])].map(normalize) : []);
   const atArena = g => ids.has(g.locationID) || (!!g.locationName && names.has(normalize(g.locationName)));
-  const pick = list => tournaments.flatMap(t => (t[list] ?? []).filter(atArena));
+  const pick = list => tournaments.flatMap(t => (t[list] ?? []).filter(atArena).map(g => tagDivision(g, t)));
   return {
     nowFighting: pick('nowFighting'),
     upNext: pick('upNext'),
