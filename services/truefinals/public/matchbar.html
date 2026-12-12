@@ -244,14 +244,14 @@
       s1.textContent = '—';
       s2.textContent = '—';
       prevScores = [0, 0];
-      document.getElementById('bracket-label').textContent = 'Next Match';
+      document.getElementById('bracket-label').textContent = ['Next Match', game.division].filter(Boolean).join(' · ');
       document.getElementById('round-label').textContent = `${bracket} ${round}`.trim();
     } else {
       if (game.score1 !== prevScores[0]) { flash(s1); prevScores[0] = game.score1; }
       if (game.score2 !== prevScores[1]) { flash(s2); prevScores[1] = game.score2; }
       s1.textContent = game.score1;
       s2.textContent = game.score2;
-      document.getElementById('bracket-label').textContent = bracket;
+      document.getElementById('bracket-label').textContent = [game.division, bracket].filter(Boolean).join(' · ');
       document.getElementById('round-label').textContent = round;
     }
     document.getElementById('ci1').className = 'ci-dot' + (game.checkedIn1 ? ' ready' : '');
@@ -271,7 +271,7 @@
     document.getElementById('result-winner').textContent =
       result.winner ? `${result.winner} won${method}` : (isBye ? 'Bye' : '—');
     document.getElementById('result-detail').textContent =
-      `${result.player1} vs ${result.player2} · ${bracket} ${round}`;
+      [`${result.player1} vs ${result.player2}`, result.division, `${bracket} ${round}`.trim()].filter(Boolean).join(' · ');
 
     el.classList.remove('empty');
   }
@@ -281,7 +281,7 @@
       const res  = await fetch('/api/story');
       const data = await res.json();
       const tournaments = data?.tournaments ?? [];
-      const t = selectArenaGames(tournaments, data?.event) ?? selectTournament(tournaments);
+      const t = selectArenaGames(tournaments, data?.event) ?? withDivisions(selectTournament(tournaments));
       const active = t?.nowFighting?.[0] ?? null;
       const called = t?.upNext?.[0] ?? null;
       renderBar(active || called, !active && !!called);
