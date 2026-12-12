@@ -44,6 +44,15 @@ Node or the live service. After editing, run `npm run sync:events` and rebuild o
 restart the static preview. A null bracket ID is allowed for static preparation;
 the live service requires all selected event divisions to have valid IDs.
 
+OBS scene collections (`events/*/*.json`) store each item's transform twice:
+absolute pixels (`pos`, `bounds`, `scale`) and canvas-relative values (`pos_rel`,
+`bounds_rel`, `scale_rel`). OBS 31+ loads the relative values, measured from the
+canvas centre in units of half the canvas height. When you edit a collection by
+hand or with a script, change the absolute values, then run
+`node scripts/fix-obs-transforms.cjs` to rewrite the relative ones. `npm test`
+fails if they disagree, since a stale `pos_rel`/`bounds_rel` makes OBS draw full-screen
+overlays as a small box near the centre.
+
 ## Overview
 
 A collection of self-contained HTML overlays designed for use as OBS browser sources. Committed HTML and generated configuration work as static files. The deployment export copies public assets without bundling them.
