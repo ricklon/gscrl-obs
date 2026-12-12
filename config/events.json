@@ -137,7 +137,7 @@
           "aliases": [
             "fairyweight"
           ],
-          "tournamentId": null,
+          "tournamentId": "c481d2a2f8d3442d",
           "day": 1,
           "staticKey": "fairyweight"
         },
@@ -145,7 +145,7 @@
           "key": "plants",
           "name": "Plants",
           "aliases": [],
-          "tournamentId": null,
+          "tournamentId": "3a5a64b971974be2",
           "day": 1,
           "staticKey": "plasticAntweight"
         },
@@ -155,7 +155,7 @@
           "aliases": [
             "antweight"
           ],
-          "tournamentId": null,
+          "tournamentId": "9919c273fccb4e08",
           "day": 1,
           "staticKey": "antweight"
         },
@@ -165,7 +165,7 @@
           "aliases": [
             "beetleweight"
           ],
-          "tournamentId": null,
+          "tournamentId": "6b15c921ba0b40e4",
           "day": 1,
           "staticKey": "beetleweight"
         }

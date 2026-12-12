@@ -70,8 +70,12 @@ test('Clash at the Commons is the active one-day, two-arena event with all four 
   assert.equal(vm.runInContext('EventConfig.arenas.length', context), 2);
   assert.ok(vm.runInContext('MechanicalMayhem === EventConfig', context));
   assert.ok(!vm.runInContext('EventConfig.sponsors.join()', context).includes('Warren County Board of Tourism'));
-  // Brackets are not assigned yet, so the live service must refuse to start.
-  assert.throws(() => loadEvent(CLASH, catalog), /Invalid/);
+  // All four brackets are assigned, each to its own tournament, so the live service can start.
+  const live = loadEvent(CLASH, catalog);
+  const ids = live.divisions.map(d => d.tournamentId);
+  assert.deepEqual(live.divisions.map(d => d.key), ['fairies', 'plants', 'ants', 'beetles']);
+  assert.ok(ids.every(id => /^[a-f0-9]{16}$/.test(id)));
+  assert.equal(new Set(ids).size, 4);
 });
 
 test('arena configuration rejects duplicate locations and selector collisions', () => {

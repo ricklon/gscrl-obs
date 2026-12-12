@@ -34,10 +34,10 @@ const EventConfig = {
       ],
       "defaultWeightClass": "1lb",
       "tournaments": {
-        "fairyweight": null,
-        "plasticAntweight": null,
-        "antweight": null,
-        "beetleweight": null
+        "fairyweight": "c481d2a2f8d3442d",
+        "plasticAntweight": "3a5a64b971974be2",
+        "antweight": "9919c273fccb4e08",
+        "beetleweight": "6b15c921ba0b40e4"
       }
     }
   },

@@ -67,10 +67,17 @@ collections need `npm run dev` (port 8010) running from the repository in WSL.
 
 ## TrueFinals live service
 
-1. Create the four brackets and their **Arena 1** and **Arena 2** locations, then assign them:
-   `npm run setup:truefinals -- clash-at-the-commons-2026`.
-   The catalog ships with `tournamentId: null`. The service refuses to start until
-   all four brackets are assigned. The static pages work without them.
+1. The four brackets are assigned in the catalog (December 11, 2026):
+
+   | Division | TrueFinals bracket |
+   |---|---|
+   | Fairies | https://truefinals.com/tournament/c481d2a2f8d3442d |
+   | Plants | https://truefinals.com/tournament/3a5a64b971974be2 |
+   | Ants | https://truefinals.com/tournament/9919c273fccb4e08 |
+   | Beetles | https://truefinals.com/tournament/6b15c921ba0b40e4 |
+
+   Each bracket needs its **Arena 1** and **Arena 2** locations in TrueFinals. To change a
+   bracket, run `npm run setup:truefinals -- clash-at-the-commons-2026`, then restart the service.
 2. Run `npm run install:live` once. Put credentials in `services/truefinals/.env`,
    then run `npm run start:live`. It uses the catalog's `activeEvent` (`clash-at-the-commons-2026`).
 3. Open http://localhost:3000/api/locations. Every bracket should list both locations, each
