@@ -128,3 +128,20 @@ test('each arena stream has its own OBS collection that never shows the other ar
     }
   }
 });
+
+test('justfile points at the current scene collections and existing npm scripts', () => {
+  const justfile = fs.readFileSync(path.join(__dirname, '..', 'justfile'), 'utf8');
+  const setting = name => justfile.match(new RegExp('^' + name + ' := "([^"]+)"', 'm'))?.[1];
+  const eventDir = setting('event_dir');
+  const prefix = setting('collection_prefix');
+  assert.ok(eventDir && prefix, 'justfile defines event_dir and collection_prefix');
+  for (const arena of [1, 2]) for (const suffix of ['', '_Local']) {
+    const file = path.join(__dirname, '..', eventDir, prefix + arena + suffix + '.json');
+    assert.ok(fs.existsSync(file), 'missing ' + file);
+    assert.match(JSON.parse(fs.readFileSync(file)).name, new RegExp('Arena ' + arena));
+  }
+  const scripts = require('../package.json').scripts;
+  for (const [, name] of justfile.matchAll(/npm run ([\w:-]+)/g)) assert.ok(scripts[name], 'unknown npm script ' + name);
+  assert.equal(setting('env_file'), 'services/truefinals/.env');
+  assert.doesNotMatch(justfile, /\bcat\b[^\n]*\.env|source[^\n]*\.env/, 'recipes must not print or source credentials');
+});

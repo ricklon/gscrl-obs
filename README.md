@@ -17,9 +17,30 @@ The TrueFinals service now lives in `services/truefinals`. Both applications use
 Use `npm run setup:truefinals` to change brackets, then restart the live service.
 See [the consolidation plan and cutover checklist](docs/CONSOLIDATION.md).
 
+## Broadcast station setup (just)
+
+The `justfile` sets up and runs a streaming PC. It needs [just](https://just.systems)
+and bash (Linux, macOS or WSL). It installs nothing system-wide and needs no sudo.
+
+| Recipe | Purpose |
+| --- | --- |
+| `just setup` | Once per PC: Node 22 and pnpm (per user), OBS (Flathub, per user), live-service packages, `.env` template, then `just doctor` |
+| `just doctor` | Check tools, credentials (present or not, never their values), bracket IDs, OBS stream key and imported scenes, running services |
+| `just stream 2` | Show day for Arena 2: start the live service (if credentials are set) and open OBS on the Arena 2 collection. Ctrl-C stops the services |
+| `just stream 2 local` | Same, using the `_Local` collection and the static server on port 8010 |
+| `just import 2` / `just obs 2` | Copy an arena's collection into OBS (close OBS first) / open OBS on it. An existing copy, with your camera and audio, is kept unless you add `force` |
+| `just live`, `just static`, `just status` | Run either service alone, or show which are up |
+| `just check` | `npm test` and `npm run build:static`, required before publishing |
+
+Credentials go in `services/truefinals/.env` (`just env` creates it, owner-only) and the
+stream key in OBS Settings > Stream. Only one live poller may run per credentials, so
+`just live` and `just stream` won't start a second one when port 3000 already answers.
+At an event transition, update `event_dir` and `collection_prefix` at the top of the
+justfile; `npm test` fails if they point at missing collections.
+
 ## Combined project commands
 
-Use Node.js 22 or newer (`nvm use`). Static previews and checks need no npm install.
+Use Node.js 22 or newer (`nvm use`, or `just install-node`). Static previews and checks need no npm install.
 
 | Command | Purpose |
 | --- | --- |
